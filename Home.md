@@ -1,1 +1,1 @@
-Welcome to the s2-ws-json wiki!
+# S2 Introduction
