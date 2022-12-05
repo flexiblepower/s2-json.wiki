@@ -1,5 +1,5 @@
 # S2 Introduction
-* [S2 Introduction](S2_Introduction)
+* [S2 Introduction](Home)
 
 # S2 Concepts explained
 * [Architecture](Architecture)
