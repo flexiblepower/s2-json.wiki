@@ -1,6 +1,8 @@
+# Architecture
+
 **TODO add pictures**
 
-# Architecture overview
+## Architecture overview
 Energy management is a complicated task, involving many aspects. For example, an energy management system might need to forecast PV production, heat usage, EV usage, but also might think about energy tariffs and the capacity of the grid connection. In order to achieve optimal interoperability and to simplify implementation, the S2 architecture splits the energy management system in two logical parts: The Customer Energy Manager (**CEM**) and the Resource Manager (**RM**). The CEM and the RM communicate with each other through the S2 protocol.
 
 * The *RM* represents a flexible device and informs the CEM on how it is flexible. A RM communicates with only one CEM. The CEM sends instructions on how the device should behave, within the flexibility parameters offered by the RM. The RM does not know why the CEM wants the device te behave a certain way.
@@ -10,7 +12,7 @@ A device that is flexible typically has some task it needs to perform (e.g. keep
 
 S2 is designed with a service oriented architecture in mind. This means that S2 defines how a CEM should communicate with a RM and *what* kind of responsibilities they have, but it doesn't define *how* they should do it. For example, a CEM or a RM implementation could be very simple, but also very advanced. They could do all the work themselves, or they could connect with other systems to gather information or offload certain tasks. They can communicate with whatever system using whatever protocol. The S2 architecture extremely flexible in order to be able to accommodate as many situations as possible.
 
-# Resource Manager (RM)
+## Resource Manager (RM)
 ### Devices controlled by the RM
 To be precise, the RM doesn't necessarily represent one device, but one *source of flexibility*. Typically that is one device (e.g. a dishwasher), but it could also be multiple devices working together (e.g. a heating system consisting of a heat pump, buffer, pumps and valves). All devices connected to a RM should be able to be controlled independently from other devices in the building. If there are dependencies between two devices (e.g. two devices cannot run at the same time), they should be represented by one RM.
 
@@ -37,20 +39,20 @@ A RM is always responsible for user comfort, safe operation and durability of th
 ### Communicating with the device
 A RM could be directly implemented inside the device, which gives it access to all the device internals. However, RM's are currently mostly implemented for existing devices that were not specifically designed for S2. In that case RM is a piece of software that runs on a computer external to the device, and communicates with the devices through any protocol that is implemented by the device. This could for example be Modbus, KNX, SPINE, BACnet, Zigbee or any proprietary protocol. Communication can be direct or indirect, for example through a cloud API. A particular RM can communicate with the device(s) it is controlling any way it likes, as long as it receives data of which it can construct energy flexibility information and is capable sending instructions to the device to alter its behavior.
 
-# Customer Energy Manager (CEM)
+## Customer Energy Manager (CEM)
 TODO
 - Local or external
 - Objectives
 - Typically also connects to smart meter
 
-# Functions other than energy flexibility
+## Functions other than energy flexibility
 Energy flexibility is often not the only reason to make a device smart or connected. Other reasons might be to have a smartphone app, do remote monitoring, remote maintenance, installing firmware updates or billing. The scope of S2 is to only deal with energy flexibility, not with other functions of smart devices. S2 does nothing to facilitate these kind of functions, but also does not hinder them. You are free to implement other functions any way you like and using any protocol you like. You could implement these functions inside a device itself, inside a RM or even inside a CEM. If other functions influence the flexibility, this should be reflected in the energy flexibility information sent from the RM to the CEM. 
 
 For example, if you have a home automation system that turns on the heating when you are in proximity of your home, the RM should be made aware of the change in the thermostat temperature and should inform the CEM on how this changed its energy flexibility options.
 
 When using s2-ws-json, other functions can easily be piggy bagged on the HTTP connection that is used for s2-ws-json, requiring only one connection between a device and an (energy) management system. On top of that you are of course free to set up any communication parallel to the s2-ws-json session as you like.
 
-# Deployment
+## Deployment
 The RM and the CEM are merely software modules. In order to support as many situations as possible, the S2 architecture doesn't define how they should be implemented and where they run physically.
 
 A RM could, for example, be implemented...
