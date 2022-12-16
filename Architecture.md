@@ -1,3 +1,5 @@
+TODO add pictures
+
 # Architecture overview
 Energy management is a complicated task, involving many aspects. For example, an energy management system might need to forecast PV production, heat usage, EV usage, but also might think about energy tariffs and the capacity of the grid connection. In order to achieve optimal interoperability and to simplify implementation, the S2 architecture splits the energy management system in two logical parts: The Customer Energy Manager (**CEM**) and the Resource Manager (**RM**). The CEM and the RM communicate with each other through the S2 protocol.
 
@@ -9,15 +11,31 @@ A device that is flexible typically has some task it needs to perform (e.g. keep
 S2 is designed with a service oriented architecture in mind. This means that S2 defines how a CEM should communicate with a RM and *what* kind of responsibilities they have, but it doesn't define *how* they should do it. For example, a CEM or a RM implementation could be very simple, but also very advanced. They could do all the work themselves, or they could connect with other systems to gather information or offload certain tasks. They can communicate with whatever system using whatever protocol. The S2 architecture extremely flexible in order to be able to accommodate as many situations as possible.
 
 # Resource Manager (RM)
+### Devices controlled by the RM
 To be precise, the RM doesn't necessarily represent one device, but one *source of flexibility*. Typically that is one device (e.g. a dishwasher), but it could also be multiple devices working together (e.g. a heating system consisting of a heat pump, buffer, pumps and valves). All devices connected to a RM should be able to be controlled independently from other devices in the building. If there are dependencies between two devices (e.g. two devices cannot run at the same time), they should be represented by one RM.
 
-TODO Comfort
+### User comfort
+Most devices have to execute some task for the end user (e.g. keep the inside of the building warm). This requirement from the user is what we call *user comfort*. For the CEM it is a given *that* this task needs to be accomplished. But often the CEM can influence *how* this task will be accomplished. In order to inform the CEM about these options, the RM needs to know what the state of the device is and how it behaves from an energy point of view. But it also needs to know what the user comfort requirements are. User comfort is something that is handled by the Resource Manager, not by the CEM.
 
-TODO Knowledge about the device
+For example, imagine you have a heating system that is controlled by a wall thermostat. The user expresses its comfort requirements by setting a required temperature in the wall thermostat, as well as a bandwidth around this temperature it is willing to accept (e.g. plus or minus half a degree Celsius). Based on information from the heating system, as well as from the wall thermostat, the RM can determine how much heat production can be decreased or increased while staying within the bandwidth set by the user. It then sends this information to the CEM through S2. The CEM is not directly aware of the temperature and bandwidth set in the wall thermostat, but merely knows how much it is allowed to alter the heat production in order to stay within the user comfort requirements.
 
+### Knowledge about the device
+A RM needs to inform the CEM about the flexibility of the device. This is something different than the state of the device, which is usually the information a RM receives from a device. A RM typically needs to have knowledge about the device in order to translate device state information into flexibility information that can be used by the CEM.
+
+For example, imagine a simple battery system that can either be charging with 1kW, discharging with 1kw or idle (0kW). The battery system reports to the RM if it is charging, discharging or idle. This information cannot be directly sent to the CEM, since these terms are not explicitly defined in S2. Instead, the RM needs to report to the CEM that there are three *operation modes*, one called 'charging', for which the system draws 1kW from the power grid and increases the storage with 1% per minute, one called 'discharging', for which the system delivers 1kW to the power grid and decreases the storage with 1% per minute, and one called 'idle', for which the system draws 0kW from the grid and doesn't affect the storage.
+
+Very often, the information received from the device isn't enough to define its energy or flexibility behavior. The RM needs to have specific knowledge about the device to translate device state information into energy flexibility information. What this information looks like exactly depends on the type of energy flexibility offered by the device. There are several strategies the RM could get this information, for example:
+
+* Put it hard coded in the RM. This means this RM is only suitable for one specific device model
+* Make it configurable
+* Request this information from an external source
+* Learn this information by observing how the device behaves over time (machine learning)
+
+### RM responsibilities
 A RM is always responsible for user comfort, safe operation and durability of the device. The CEM merely sends requests to the RM (which we call instructions), that the RM can accept or reject. When the CEM sends instructions that would lead to discomfort for the user (e.g. it wouldn't charge the EV before the deadline) or unsafe operation of the device (e.g. it would turn on the heat pump when it already reached a critical temperature), the RM must reject these instructions and send the right instructions to the actual device. A malfunctioning CEM implementation may never lead to discomfort, unsafe situations or unacceptable wear to the device.
 
-TODO Legacy protocol
+### Communicating with the device
+A RM could be directly implemented inside the device, which gives it access to all the device internals. However, RM's are currently mostly implemented for existing devices that were not specifically designed for S2. In that case RM is a piece of software that runs on a computer external to the device, and communicates with the devices through any protocol that is implemented by the device. This could for example be Modbus, KNX, SPINE, BACnet, Zigbee or any proprietary protocol. Communication can be direct or indirect, for example through a cloud API. A particular RM can communicate with the device(s) it is controlling any way it likes, as long as it receives data of which it can construct energy flexibility information and is capable sending instructions to the device to alter its behavior.
 
 # Customer Energy Manager (CEM)
 TODO
@@ -25,6 +43,10 @@ TODO
 - Objectives
 - Typically also connects to smart meter
 
+# Functions other than energy flexibility
+Energy flexibility is often not the only reason to make a device smart or connected. Other reasons might be to have a smartphone app, do remote monitoring, remote maintenance, installing firmware updates or billing. The scope of S2 is to only deal with energy flexibility, not with other functions of smart devices. S2 does nothing to facilitate these kind of functions, but also does not hinder them. You are free to implement other functions any way you like and using any protocol you like. You could implement these functions inside a device itself, inside a RM or even inside a CEM. If other functions influence the flexibility, this should be reflected in the energy flexibility information sent from the RM to the CEM. 
+
+For example, if you have a home automation system that turns on the heating when you are in proximity of your home, the RM should be made aware of the change in the thermostat temperature and should inform the CEM on how this changed its energy flexibility options.
 
 # Deployment
 The RM and the CEM are merely software modules. In order to support as many situations as possible, the S2 architecture doesn't define how they should be implemented and where they run physically.
