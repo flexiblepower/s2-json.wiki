@@ -1,5 +1,6 @@
 # S2 Introduction
 * [S2 Introduction](Home)
+* [Why the S2 approach?](why_the_s2_approach)
 
 # S2 Concepts explained
 * [Architecture](Architecture)
