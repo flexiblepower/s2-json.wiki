@@ -20,7 +20,7 @@ todo
 ### Energy flexibility is valuable
 todo
 
-### A protocol can only be successful if it doesn't tell you what to do
+### A protocol can only be successful if it doesn't tell you how to do your job
 todo
 
 ### The device is always in charge
