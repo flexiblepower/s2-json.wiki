@@ -29,7 +29,7 @@ todo
 ## Frequently asked questions
 These are some frequently asked questions regarding the design decisions of S2.
 
-### Can I use S2 to control an aggregated device?
+### Can I use S2 to aggregate multiple devices into one virtual device?
 Short answer: no.
 
 The idea of cascading CEMs in quite appealing. A CEM uses S2 to talk to another CEM, that represents itself towards the first CEM as if it was a RM. The second CEM controls multiple devices, or maybe even more CEMs. These architectures are very common in computing science. For example, a directory contains files, but could also contain another directory, which could contain files and directories and so on.
