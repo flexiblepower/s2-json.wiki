@@ -21,6 +21,8 @@ Most devices have to execute some task for the end user (e.g. keep the inside of
 
 For example, imagine you have a heating system that is controlled by a wall thermostat. The user expresses its comfort requirements by setting a required temperature in the wall thermostat, as well as a bandwidth around this temperature it is willing to accept (e.g. plus or minus half a degree Celsius). Based on information from the heating system, as well as from the wall thermostat, the RM can determine how much heat production can be decreased or increased while staying within the bandwidth set by the user. It then sends this information to the CEM through S2. The CEM is not directly aware of the temperature and bandwidth set in the wall thermostat, but merely knows how much it is allowed to alter the heat production in order to stay within the user comfort requirements.
 
+The S2 protocol does specify 'abnormal conditions', in which in case of emergency the CEM can send instructions the RM that would go against user comfort.
+
 ### Knowledge about the device
 A RM needs to inform the CEM about the flexibility of the device. This is something different than the state of the device, which is usually the information a RM receives from a device. A RM typically needs to have knowledge about the device in order to translate device state information into flexibility information that can be used by the CEM.
 
@@ -40,10 +42,36 @@ A RM is always responsible for user comfort, safe operation and durability of th
 A RM could be directly implemented inside the device, which gives it access to all the device internals. However, RM's are currently mostly implemented for existing devices that were not specifically designed for S2. In that case RM is a piece of software that runs on a computer external to the device, and communicates with the devices through any protocol that is implemented by the device. This could for example be Modbus, KNX, SPINE, BACnet, Zigbee or any proprietary protocol. Communication can be direct or indirect, for example through a cloud API. A particular RM can communicate with the device(s) it is controlling any way it likes, as long as it receives data of which it can construct energy flexibility information and is capable sending instructions to the device to alter its behavior.
 
 ## Customer Energy Manager (CEM)
-TODO
-- Local or external
-- Objectives
-- Typically also connects to smart meter
+
+### CEM Objective
+The reason the CEM exists is to optimize the energy flexibility towards one or multiple objectives. What this objective is, is defined within the CEM implementation. It is the reason why the CEM favors one energy flexibility option over another. The RM implementations do not know and do not care what this objective is.
+
+We can roughly classify CEM objectives into four categories (that aren't necessary mutually exclusive):
+
+* **Operational objectives**: Objectives that make sure the power systems operates as intended. For example, an objective of the CEM could be to make sure the power consumption or production never exceeds the capacity of the main fuse. It could do that for example by curtailing the EV charger or the PV system. Another example would be dealing with a congestion signal coming from the DSO in case of local grid congestion. Operational objectives typically require a quick and certain response.
+* **Green objectives**: Objectives that make the energy consumption more greener. For example, using electricity when it is produced locally by the PV system, or using electricity when there is a high level of renewable power in the grid (e.g. a relatively large amount of solar and wind energy is being produced).
+* **Incentivized objectives**: Objectives that optimize on a cost or profit scheme. Examples include optimizing for day- and night tariffs, optimizing for hourly tariffs or optimizing for a power bandwidth on the main connection. Incentivized objectives can typically be calculated in the local currency and be provide a clear business case for a CEM.
+* **External objectives**: The CEM forwards the flexibility in some way to an external entity. Typically this is a company called an Aggregator that aggregates energy flexibility from many sources and uses this to trade on energy markets and/or balancing markets. It could also be an energy traded looking to optimize its portfolio. These companies tend to compensate the owner of the CEM for the provided flexibility, but this is not an incentive the CEM is directly aware of.
+
+A CEM could implement one objective or multiple. For example, you could have CEM that implements an incentivized objective and an operational objective, and prioritizes the operational objective over the other.
+
+Which objectives make sense to implement depends on the local situation and might vary depending on the chosen energy supplier, size of the flexible devices, country and legislation.
+
+### CEM algorithms
+In order to calculate the desired instructions for the RM the CEM needs to implement algorithms. What these algorithms look like highly depend on the objectives, as well as the used computing science techniques. We can put them in roughly two categories:
+
+_Reactive algorithms_ look at the current state of the flexible devices and the objective and calculates instructions based on that. These algorithms can respond quickly and are relatively easy to implement. They are typically very suitable for operational objectives.
+
+_Proactive algorithms_ look at the current state of the system, but also at the future. They use knowledge about flexible devices and forecasts to make a plan for the near future. Proactive algorithms are typically more complex, but offer significant benefits for certain types of optimizations. For example, when you know that energy will be very cheap somewhere in the future, you can postpone all your energy usage until that moment. A popular method for these kind of algorithms is [Model Predictive Control](https://en.wikipedia.org/wiki/Model_predictive_control).
+
+It is also not uncommon to combine these two types of algorithms.
+
+### Connections with other systems
+A CEM could be implemented any way you like, and might communicate with any system you would like. Some typical systems a CEM connects with other than RMs are:
+
+* The main meter (i.e. Smart Meter)
+* Forecasting services
+* Tariff provider
 
 ## Functions other than energy flexibility
 Energy flexibility is often not the only reason to make a device smart or connected. Other reasons might be to have a smartphone app, do remote monitoring, remote maintenance, installing firmware updates or billing. The scope of S2 is to only deal with energy flexibility, not with other functions of smart devices. S2 does nothing to facilitate these kind of functions, but also does not hinder them. You are free to implement other functions any way you like and using any protocol you like. You could implement these functions inside a device itself, inside a RM or even inside a CEM. If other functions influence the flexibility, this should be reflected in the energy flexibility information sent from the RM to the CEM. 
