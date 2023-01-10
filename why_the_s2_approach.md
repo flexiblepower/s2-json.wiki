@@ -1,7 +1,7 @@
 # Why the S2 approach?
 There any many methods and models you could use for utilizing energy flexibility. Why do it the S2 way instead of some other way?
 
-Energy flexibility isn't some physical phenomenon that needed to be modeled. If that were the case, all protocols for energy flexibility would have looked very similar. Instead, coming up with a solution for energy flexibility requires a lot of creativity. If you start with different requirements, or even prioritize them in a different way, you will end up with wildly different models, mechanisms and protocols for energy flexibility.
+Energy flexibility isn't some physical phenomenon that needed to be modeled. If that were the case, all protocols for energy flexibility probably would have looked very similar. Instead, coming up with a solution for energy flexibility requires a lot of creativity. If you start with different requirements, or even prioritize them in a different way, you will end up with wildly different models, mechanisms and protocols for energy flexibility.
 
 Unfortunately that means that there are many, conceptually incompatible solutions out there. Comparing S2 to all of them is a challenge. We'll start by explaining what the starting point of designing S2 was.
 
