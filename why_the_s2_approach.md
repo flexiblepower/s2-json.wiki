@@ -5,7 +5,7 @@ Energy flexibility isn't some physical phenomenon that needed to be modeled. If 
 
 Unfortunately that means that there are many, conceptually incompatible solutions out there. Comparing S2 to all of them is a challenge. We'll start by explaining what the starting point of designing S2 was.
 
-S2 makes one very clear separation of responsibilities: The RM is concerned with _how_ a flexible device can behave, and the CEM is concerned with _why_ it should behave a certain way. Almost any energy flexibility solution that makes this separation as well can be made compatible with S2. However, if you have a solution that doesn't do this (e.g. a solution that sends energy prices directly to the device), probably isn't compatible with the S2 architecture.
+S2 makes one very clear separation of responsibilities: The RM is concerned with _how_ a flexible device can behave, and the CEM is concerned with _why_ it should behave a certain way. Almost any energy flexibility solution that makes this separation as well can be made compatible with S2. However, if you have a solution that doesn't do this (e.g. a solution that sends energy tariffs directly to the device), probably isn't compatible with the S2 architecture.
 
 ## S2 design principles
 These are the design principles that have led to the S2 protocol as it is today.
