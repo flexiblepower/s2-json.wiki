@@ -21,6 +21,9 @@
 * [Initialization](Initialization)
 * [Termination of the session](Termination_of_the_session)
 * [Activating Control Types](Activating_control_types)
+
+# Message reference
+* [Common messages](Common_messages)
 * [PEBC](PEBC_messages)
 * [PPBC](PPBC_messages)
 * [OMBC](OMBC_messages)
