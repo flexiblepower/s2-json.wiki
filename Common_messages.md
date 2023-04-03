@@ -18,7 +18,7 @@ Version: 0.0.1-beta
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
 | message_type | string | yes | Fixed value "SelectControlType" |
-| message_id | [ID](#ID) | yes | Identifier for this message |
+| message_id | [ID](#id) | yes | Identifier for this message |
 | control_type | [ControlType](#controltype) | yes | The ControlType to activate. Must be one of the available ControlTypes as defined in the ResourceManagerDetails |
 
 
@@ -36,7 +36,7 @@ Version: 0.0.1-beta
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
 | message_type | string | yes | Fixed value "SessionRequest" |
-| message_id | [ID](#ID) | yes | Identifier for this message |
+| message_id | [ID](#id) | yes | Identifier for this message |
 | request | [SessionRequestType](#sessionrequesttype) | yes | The type of request |
 | diagnostic_label | string | no | Optional field for a human readible descirption for debugging purposes |
 
@@ -55,7 +55,7 @@ Version: 0.0.1-beta
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
 | message_type | string | yes | Fixed value "RevokeObject" |
-| message_id | [ID](#ID) | yes | Identifier for this message |
+| message_id | [ID](#id) | yes | Identifier for this message |
 | object_type | [RevokableObjects](#revokableobjects) | yes | The type of object that needs to be revoked |
 | object_id | [ID](#id) | yes | The ID of object that needs to be revoked |
 
@@ -74,7 +74,7 @@ Version: 0.0.1-beta
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
 | message_type | string | yes | Fixed value "Handshake" |
-| message_id | [ID](#ID) | yes | Identifier for this message |
+| message_id | [ID](#id) | yes | Identifier for this message |
 | role | [EnergyManagementRole](#energymanagementrole) | yes | The role of the sender of this message |
 | supported_protocol_versions | array of string | no | Protocol versions supported by the sender of this message. This field is mandatory for the RM, but optional for the CEM. |
 
@@ -93,7 +93,7 @@ Version: 0.0.1-beta
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
 | message_type | string | yes | Fixed value "HandshakeResponse" |
-| message_id | [ID](#ID) | yes | Identifier for this message |
+| message_id | [ID](#id) | yes | Identifier for this message |
 | selected_protocol_version | string | yes | The protocol version the CEM selected for this session |
 
 
@@ -111,7 +111,7 @@ Version: 0.0.1-beta
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
 | message_type | string | yes | Fixed value "ResourceManagerDetails" |
-| message_id | [ID](#ID) | yes | Identifier for this message |
+| message_id | [ID](#id) | yes | Identifier for this message |
 | resource_id | [ID](#id) | yes | Identifier of the Resource Manager. Must be unique within the scope of the CEM. |
 | name | string | no | Human readable name given by user |
 | roles | array of [Role](#role) | yes | Each Resource Manager provides one or more energy Roles |
@@ -140,7 +140,7 @@ Version: 0.0.1-beta
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
 | message_type | string | yes | Fixed value "PowerMeasurement" |
-| message_id | [ID](#ID) | yes | Identifier for this message |
+| message_id | [ID](#id) | yes | Identifier for this message |
 | measurement_timestamp | date-time (string) | yes | Timestamp when PowerValues were measured. |
 | values | array of [PowerValue](#powervalue) | yes | Array of measured PowerValues. Must contain at least one item and at most one item per ‘commodity_quantity’ (defined inside the PowerValue). |
 
@@ -159,7 +159,7 @@ Version: 0.0.1-beta
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
 | message_type | string | yes | Fixed value "ReceptionStatus" |
-| message_id | [ID](#ID) | yes | Identifier for this message |
+| message_id | [ID](#id) | yes | Identifier for this message |
 | subject_message_id | [ID](#id) | yes | The message this ReceptionStatus refers to |
 | status | [ReceptionStatusValues](#receptionstatusvalues) | yes | Enumeration of status values |
 | diagnostic_label | string | no | Diagnostic label that can be used to provide additional information for debugging. However, not for HMI purposes. |
@@ -179,7 +179,7 @@ Version: 0.0.1-beta
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
 | message_type | string | yes | Fixed value "InstructionStatusUpdate" |
-| message_id | [ID](#ID) | yes | Identifier for this message |
+| message_id | [ID](#id) | yes | Identifier for this message |
 | instruction_id | [ID](#id) | yes | ID of this instruction (as provided by the CEM)  |
 | status_type | [InstructionStatus](#instructionstatus) | yes | Present status of this instruction. |
 | timestamp | date-time (string) | yes | Timestamp when status_type has changed the last time. |
@@ -199,7 +199,7 @@ Version: 0.0.1-beta
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
 | message_type | string | yes | Fixed value "PowerForecast" |
-| message_id | [ID](#ID) | yes | Identifier for this message |
+| message_id | [ID](#id) | yes | Identifier for this message |
 | start_time | date-time (string) | yes | Start time of time period that is covered by the profile. |
 | elements | array of [PowerForecastElement](#powerforecastelement) | yes | Elements of which this forecast consists. Contains at least one element. Elements must be placed in chronological order. |
 
