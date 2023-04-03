@@ -19,13 +19,16 @@ todo
 ### A protocol can only be successful if it is easy to understand
 todo
 
-### Energy flexibility is valuable
+### Energy flexibility is scarce and valuable
 todo
 
 ### A protocol can only be successful if it doesn't tell you how to do your job
 todo
 
 ### The device is always in charge
+todo
+
+### Focus on one thing and do it well
 todo
 
 ## Frequently asked questions
