@@ -19,7 +19,7 @@ Version: 0.0.1-beta
 | --- | --- | --- | --- |
 | message_type | string | yes | Fixed value "SelectControlType" |
 | message_id | [ID](#ID) | yes | Identifier for this message |
-| control_type | [ControlType](#ControlType) | yes | The ControlType to activate. Must be one of the available ControlTypes as defined in the ResourceManagerDetails |
+| control_type | [ControlType](#controltype) | yes | The ControlType to activate. Must be one of the available ControlTypes as defined in the ResourceManagerDetails |
 
 
 ### SessionRequest
@@ -37,7 +37,7 @@ Version: 0.0.1-beta
 | --- | --- | --- | --- |
 | message_type | string | yes | Fixed value "SessionRequest" |
 | message_id | [ID](#ID) | yes | Identifier for this message |
-| request | [SessionRequestType](#SessionRequestType) | yes | The type of request |
+| request | [SessionRequestType](#sessionrequesttype) | yes | The type of request |
 | diagnostic_label | string | no | Optional field for a human readible descirption for debugging purposes |
 
 
@@ -56,8 +56,8 @@ Version: 0.0.1-beta
 | --- | --- | --- | --- |
 | message_type | string | yes | Fixed value "RevokeObject" |
 | message_id | [ID](#ID) | yes | Identifier for this message |
-| object_type | [RevokableObjects](#RevokableObjects) | yes | The type of object that needs to be revoked |
-| object_id | [ID](#ID) | yes | The ID of object that needs to be revoked |
+| object_type | [RevokableObjects](#revokableobjects) | yes | The type of object that needs to be revoked |
+| object_id | [ID](#id) | yes | The ID of object that needs to be revoked |
 
 
 ### Handshake
@@ -75,7 +75,7 @@ Version: 0.0.1-beta
 | --- | --- | --- | --- |
 | message_type | string | yes | Fixed value "Handshake" |
 | message_id | [ID](#ID) | yes | Identifier for this message |
-| role | [EnergyManagementRole](#EnergyManagementRole) | yes | The role of the sender of this message |
+| role | [EnergyManagementRole](#energymanagementrole) | yes | The role of the sender of this message |
 | supported_protocol_versions | array of string | no | Protocol versions supported by the sender of this message. This field is mandatory for the RM, but optional for the CEM. |
 
 
@@ -112,18 +112,18 @@ Version: 0.0.1-beta
 | --- | --- | --- | --- |
 | message_type | string | yes | Fixed value "ResourceManagerDetails" |
 | message_id | [ID](#ID) | yes | Identifier for this message |
-| resource_id | [ID](#ID) | yes | Identifier of the Resource Manager. Must be unique within the scope of the CEM. |
+| resource_id | [ID](#id) | yes | Identifier of the Resource Manager. Must be unique within the scope of the CEM. |
 | name | string | no | Human readable name given by user |
-| roles | array of [Role](#Role) | yes | Each Resource Manager provides one or more energy Roles |
+| roles | array of [Role](#role) | yes | Each Resource Manager provides one or more energy Roles |
 | manufacturer | string | no | Name of Manufacturer |
 | model | string | no | Name of the model of the device (provided by the manufacturer) |
 | serial_number | string | no | Serial number of the device (provided by the manufacturer) |
 | firmware_version | string | no | Version identifier of the firmware used in the device (provided by the manufacturer) |
-| instruction_processing_delay | [Duration](#Duration) | yes | The average time the combination of Resource Manager and HBES/BACS/SASS or (Smart) device needs to process and execute an instruction |
-| available_control_types | array of [ControlType](#ControlType) | yes | The control types supported by this Resource Manager. |
-| currency | [Currency](#Currency) | no | Currency to be used for all information regarding costs. Mandatory if cost information is published. |
+| instruction_processing_delay | [Duration](#duration) | yes | The average time the combination of Resource Manager and HBES/BACS/SASS or (Smart) device needs to process and execute an instruction |
+| available_control_types | array of [ControlType](#controltype) | yes | The control types supported by this Resource Manager. |
+| currency | [Currency](#currency) | no | Currency to be used for all information regarding costs. Mandatory if cost information is published. |
 | provides_forecast | boolean | yes | Indicates whether the ResourceManager is able to provide PowerForecasts |
-| provides_power_measurement_types | array of [CommodityQuantity](#CommodityQuantity) | yes | Array of all CommodityQuantities that this Resource Manager can provide measurements for.  |
+| provides_power_measurement_types | array of [CommodityQuantity](#commodityquantity) | yes | Array of all CommodityQuantities that this Resource Manager can provide measurements for.  |
 
 
 ### PowerMeasurement
@@ -142,7 +142,7 @@ Version: 0.0.1-beta
 | message_type | string | yes | Fixed value "PowerMeasurement" |
 | message_id | [ID](#ID) | yes | Identifier for this message |
 | measurement_timestamp | date-time (string) | yes | Timestamp when PowerValues were measured. |
-| values | array of [PowerValue](#PowerValue) | yes | Array of measured PowerValues. Must contain at least one item and at most one item per ‘commodity_quantity’ (defined inside the PowerValue). |
+| values | array of [PowerValue](#powervalue) | yes | Array of measured PowerValues. Must contain at least one item and at most one item per ‘commodity_quantity’ (defined inside the PowerValue). |
 
 
 ### ReceptionStatus
@@ -160,8 +160,8 @@ Version: 0.0.1-beta
 | --- | --- | --- | --- |
 | message_type | string | yes | Fixed value "ReceptionStatus" |
 | message_id | [ID](#ID) | yes | Identifier for this message |
-| subject_message_id | [ID](#ID) | yes | The message this ReceptionStatus refers to |
-| status | [ReceptionStatusValues](#ReceptionStatusValues) | yes | Enumeration of status values |
+| subject_message_id | [ID](#id) | yes | The message this ReceptionStatus refers to |
+| status | [ReceptionStatusValues](#receptionstatusvalues) | yes | Enumeration of status values |
 | diagnostic_label | string | no | Diagnostic label that can be used to provide additional information for debugging. However, not for HMI purposes. |
 
 
@@ -180,8 +180,8 @@ Version: 0.0.1-beta
 | --- | --- | --- | --- |
 | message_type | string | yes | Fixed value "InstructionStatusUpdate" |
 | message_id | [ID](#ID) | yes | Identifier for this message |
-| instruction_id | [ID](#ID) | yes | ID of this instruction (as provided by the CEM)  |
-| status_type | [InstructionStatus](#InstructionStatus) | yes | Present status of this instruction. |
+| instruction_id | [ID](#id) | yes | ID of this instruction (as provided by the CEM)  |
+| status_type | [InstructionStatus](#instructionstatus) | yes | Present status of this instruction. |
 | timestamp | date-time (string) | yes | Timestamp when status_type has changed the last time. |
 
 
@@ -201,7 +201,7 @@ Version: 0.0.1-beta
 | message_type | string | yes | Fixed value "PowerForecast" |
 | message_id | [ID](#ID) | yes | Identifier for this message |
 | start_time | date-time (string) | yes | Start time of time period that is covered by the profile. |
-| elements | array of [PowerForecastElement](#PowerForecastElement) | yes | Elements of which this forecast consists. Contains at least one element. Elements must be placed in chronological order. |
+| elements | array of [PowerForecastElement](#powerforecastelement) | yes | Elements of which this forecast consists. Contains at least one element. Elements must be placed in chronological order. |
 
 
 ## Data structures used in Common messages
@@ -309,7 +309,7 @@ Version: 0.0.1-beta
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| commodity_quantity | [CommodityQuantity](#CommodityQuantity) | yes | The power quantity the value refers to |
+| commodity_quantity | [CommodityQuantity](#commodityquantity) | yes | The power quantity the value refers to |
 | value | number | yes | Power value expressed in the unit associated with the CommodityQuantity |
 
 
@@ -329,7 +329,7 @@ Version: 0.0.1-beta
 | value_lower_68PPR | number | no | The lower boundary of the range with 68 % certainty the power value is in it |
 | value_lower_95PPR | number | no | The lower boundary of the range with 95 % certainty the power value is in it |
 | value_lower_limit | number | no | The lower boundary of the range with 100 % certainty the power value is in it |
-| commodity_quantity | [CommodityQuantity](#CommodityQuantity) | yes | The power quantity the value refers to |
+| commodity_quantity | [CommodityQuantity](#commodityquantity) | yes | The power quantity the value refers to |
 
 
 ### Role
@@ -341,8 +341,8 @@ Version: 0.0.1-beta
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| role | [RoleType](#RoleType) | yes | Role type of the Resource Manager for the given commodity |
-| commodity | [Commodity](#Commodity) | yes | Commodity the role refers to. |
+| role | [RoleType](#roletype) | yes | Role type of the Resource Manager for the given commodity |
+| commodity | [Commodity](#commodity) | yes | Commodity the role refers to. |
 
 
 ### PowerForecastElement
@@ -354,8 +354,8 @@ Version: 0.0.1-beta
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| duration | [Duration](#Duration) | yes | Duration of the PowerForecastElement |
-| power_values | array of [PowerForecastValue](#PowerForecastValue) | yes | The values of power that are expected for the given period of time. There shall be at least one PowerForecastValue, and at most one PowerForecastValue per CommodityQuantity. |
+| duration | [Duration](#duration) | yes | Duration of the PowerForecastElement |
+| power_values | array of [PowerForecastValue](#powerforecastvalue) | yes | The values of power that are expected for the given period of time. There shall be at least one PowerForecastValue, and at most one PowerForecastValue per CommodityQuantity. |
 
 
 ### RoleType
