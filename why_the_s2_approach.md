@@ -3,7 +3,7 @@ There any many methods and models you could use for utilizing energy flexibility
 
 Energy flexibility isn't some physical phenomenon that needed to be modeled. If that were the case, all protocols for energy flexibility probably would have looked very similar. Instead, coming up with a solution for energy flexibility requires a lot of creativity. If you start with different requirements, or even prioritize them in a different way, you will end up with wildly different models, mechanisms and protocols for energy flexibility.
 
-Unfortunately that means that there are many, conceptually incompatible solutions out there. Comparing S2 to all of them is a challenge. We'll start by explaining what the starting point of designing S2 was.
+Unfortunately that means that there are several, conceptually incompatible solutions out there. Comparing S2 to all of them is a challenge. We'll start by explaining what the starting point of designing S2 was.
 
 S2 makes one very clear separation of responsibilities: The RM is concerned with _how_ a flexible device can behave, and the CEM is concerned with _why_ it should behave a certain way. Almost any energy flexibility solution that makes this separation as well can be made compatible with S2. However, if you have a solution that doesn't do this (e.g. a solution that sends energy tariffs directly to the device), probably isn't compatible with the S2 architecture.
 
