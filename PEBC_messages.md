@@ -18,8 +18,8 @@ Version: 0.0.1-beta
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
 | message_type | string | yes | Fixed value "SelectControlType" |
-| message_id | [ID](#ID) | yes | Identifier for this message |
-| control_type | [ControlType](#ControlType) | yes | The ControlType to activate. Must be one of the available ControlTypes as defined in the ResourceManagerDetails |
+| message_id | [ID](#id) | yes | Identifier for this message |
+| control_type | [ControlType](#controltype) | yes | The ControlType to activate. Must be one of the available ControlTypes as defined in the ResourceManagerDetails |
 
 
 ### SessionRequest
@@ -36,8 +36,8 @@ Version: 0.0.1-beta
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
 | message_type | string | yes | Fixed value "SessionRequest" |
-| message_id | [ID](#ID) | yes | Identifier for this message |
-| request | [SessionRequestType](#SessionRequestType) | yes | The type of request |
+| message_id | [ID](#id) | yes | Identifier for this message |
+| request | [SessionRequestType](#sessionrequesttype) | yes | The type of request |
 | diagnostic_label | string | no | Optional field for a human readible descirption for debugging purposes |
 
 
@@ -55,9 +55,9 @@ Version: 0.0.1-beta
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
 | message_type | string | yes | Fixed value "RevokeObject" |
-| message_id | [ID](#ID) | yes | Identifier for this message |
-| object_type | [RevokableObjects](#RevokableObjects) | yes | The type of object that needs to be revoked |
-| object_id | [ID](#ID) | yes | The ID of object that needs to be revoked |
+| message_id | [ID](#id) | yes | Identifier for this message |
+| object_type | [RevokableObjects](#revokableobjects) | yes | The type of object that needs to be revoked |
+| object_id | [ID](#id) | yes | The ID of object that needs to be revoked |
 
 
 ### Handshake
@@ -74,8 +74,8 @@ Version: 0.0.1-beta
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
 | message_type | string | yes | Fixed value "Handshake" |
-| message_id | [ID](#ID) | yes | Identifier for this message |
-| role | [EnergyManagementRole](#EnergyManagementRole) | yes | The role of the sender of this message |
+| message_id | [ID](#id) | yes | Identifier for this message |
+| role | [EnergyManagementRole](#energymanagementrole) | yes | The role of the sender of this message |
 | supported_protocol_versions | array of string | no | Protocol versions supported by the sender of this message. This field is mandatory for the RM, but optional for the CEM. |
 
 
@@ -93,7 +93,7 @@ Version: 0.0.1-beta
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
 | message_type | string | yes | Fixed value "HandshakeResponse" |
-| message_id | [ID](#ID) | yes | Identifier for this message |
+| message_id | [ID](#id) | yes | Identifier for this message |
 | selected_protocol_version | string | yes | The protocol version the CEM selected for this session |
 
 
@@ -111,19 +111,19 @@ Version: 0.0.1-beta
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
 | message_type | string | yes | Fixed value "ResourceManagerDetails" |
-| message_id | [ID](#ID) | yes | Identifier for this message |
-| resource_id | [ID](#ID) | yes | Identifier of the Resource Manager. Must be unique within the scope of the CEM. |
+| message_id | [ID](#id) | yes | Identifier for this message |
+| resource_id | [ID](#id) | yes | Identifier of the Resource Manager. Must be unique within the scope of the CEM. |
 | name | string | no | Human readable name given by user |
-| roles | array of [Role](#Role) | yes | Each Resource Manager provides one or more energy Roles |
+| roles | array of [Role](#role) | yes | Each Resource Manager provides one or more energy Roles |
 | manufacturer | string | no | Name of Manufacturer |
 | model | string | no | Name of the model of the device (provided by the manufacturer) |
 | serial_number | string | no | Serial number of the device (provided by the manufacturer) |
 | firmware_version | string | no | Version identifier of the firmware used in the device (provided by the manufacturer) |
-| instruction_processing_delay | [Duration](#Duration) | yes | The average time the combination of Resource Manager and HBES/BACS/SASS or (Smart) device needs to process and execute an instruction |
-| available_control_types | array of [ControlType](#ControlType) | yes | The control types supported by this Resource Manager. |
-| currency | [Currency](#Currency) | no | Currency to be used for all information regarding costs. Mandatory if cost information is published. |
+| instruction_processing_delay | [Duration](#duration) | yes | The average time the combination of Resource Manager and HBES/BACS/SASS or (Smart) device needs to process and execute an instruction |
+| available_control_types | array of [ControlType](#controltype) | yes | The control types supported by this Resource Manager. |
+| currency | [Currency](#currency) | no | Currency to be used for all information regarding costs. Mandatory if cost information is published. |
 | provides_forecast | boolean | yes | Indicates whether the ResourceManager is able to provide PowerForecasts |
-| provides_power_measurement_types | array of [CommodityQuantity](#CommodityQuantity) | yes | Array of all CommodityQuantities that this Resource Manager can provide measurements for.  |
+| provides_power_measurement_types | array of [CommodityQuantity](#commodityquantity) | yes | Array of all CommodityQuantities that this Resource Manager can provide measurements for.  |
 
 
 ### PowerMeasurement
@@ -140,9 +140,9 @@ Version: 0.0.1-beta
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
 | message_type | string | yes | Fixed value "PowerMeasurement" |
-| message_id | [ID](#ID) | yes | Identifier for this message |
+| message_id | [ID](#id) | yes | Identifier for this message |
 | measurement_timestamp | date-time (string) | yes | Timestamp when PowerValues were measured. |
-| values | array of [PowerValue](#PowerValue) | yes | Array of measured PowerValues. Must contain at least one item and at most one item per ‘commodity_quantity’ (defined inside the PowerValue). |
+| values | array of [PowerValue](#powervalue) | yes | Array of measured PowerValues. Must contain at least one item and at most one item per ‘commodity_quantity’ (defined inside the PowerValue). |
 
 
 ### ReceptionStatus
@@ -159,9 +159,9 @@ Version: 0.0.1-beta
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
 | message_type | string | yes | Fixed value "ReceptionStatus" |
-| message_id | [ID](#ID) | yes | Identifier for this message |
-| subject_message_id | [ID](#ID) | yes | The message this ReceptionStatus refers to |
-| status | [ReceptionStatusValues](#ReceptionStatusValues) | yes | Enumeration of status values |
+| message_id | [ID](#id) | yes | Identifier for this message |
+| subject_message_id | [ID](#id) | yes | The message this ReceptionStatus refers to |
+| status | [ReceptionStatusValues](#receptionstatusvalues) | yes | Enumeration of status values |
 | diagnostic_label | string | no | Diagnostic label that can be used to provide additional information for debugging. However, not for HMI purposes. |
 
 
@@ -179,9 +179,9 @@ Version: 0.0.1-beta
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
 | message_type | string | yes | Fixed value "InstructionStatusUpdate" |
-| message_id | [ID](#ID) | yes | Identifier for this message |
-| instruction_id | [ID](#ID) | yes | ID of this instruction (as provided by the CEM)  |
-| status_type | [InstructionStatus](#InstructionStatus) | yes | Present status of this instruction. |
+| message_id | [ID](#id) | yes | Identifier for this message |
+| instruction_id | [ID](#id) | yes | ID of this instruction (as provided by the CEM)  |
+| status_type | [InstructionStatus](#instructionstatus) | yes | Present status of this instruction. |
 | timestamp | date-time (string) | yes | Timestamp when status_type has changed the last time. |
 
 
@@ -199,9 +199,9 @@ Version: 0.0.1-beta
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
 | message_type | string | yes | Fixed value "PowerForecast" |
-| message_id | [ID](#ID) | yes | Identifier for this message |
+| message_id | [ID](#id) | yes | Identifier for this message |
 | start_time | date-time (string) | yes | Start time of time period that is covered by the profile. |
-| elements | array of [PowerForecastElement](#PowerForecastElement) | yes | Elements of which this forecast consists. Contains at least one element. Elements must be placed in chronological order. |
+| elements | array of [PowerForecastElement](#powerforecastelement) | yes | Elements of which this forecast consists. Contains at least one element. Elements must be placed in chronological order. |
 
 
 ### PEBC.PowerConstraints
@@ -218,12 +218,12 @@ Version: 0.0.1-beta
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
 | message_type | string | yes | Fixed value "PEBC.PowerConstraints" |
-| message_id | [ID](#ID) | yes | Identifier for this message |
-| id | [ID](#ID) | yes | Identifier of this PEBC.PowerConstraints. Must be unique in the scope of the Resource Manager, for at least the duration of the session between Resource Manager and CEM. |
+| message_id | [ID](#id) | yes | Identifier for this message |
+| id | [ID](#id) | yes | Identifier of this PEBC.PowerConstraints. Must be unique in the scope of the Resource Manager, for at least the duration of the session between Resource Manager and CEM. |
 | valid_from | date-time (string) | yes | Moment this PEBC.PowerConstraints start to be valid |
 | valid_until | date-time (string) | no | Moment until this PEBC.PowerConstraints is valid. If valid_until is not present, there is no determined end time of this PEBC.PowerConstraints. |
-| consequence_type | [PEBC.PowerEnvelopeConsequenceType](#PEBC.PowerEnvelopeConsequenceType) | yes | Type of consequence of limiting power |
-| allowed_limit_ranges | array of [PEBC.AllowedLimitRange](#PEBC.AllowedLimitRange) | yes | The actual constraints. There shall be at least one PEBC.AllowedLimitRange for the UPPER_LIMIT and at least one AllowedLimitRange for the LOWER_LIMIT. It is allowed to have multiple PEBC.AllowedLimitRange objects with identical CommodityQuantities and LimitTypes. |
+| consequence_type | [PEBC.PowerEnvelopeConsequenceType](#pebcpowerenvelopeconsequencetype) | yes | Type of consequence of limiting power |
+| allowed_limit_ranges | array of [PEBC.AllowedLimitRange](#pebcallowedlimitrange) | yes | The actual constraints. There shall be at least one PEBC.AllowedLimitRange for the UPPER_LIMIT and at least one AllowedLimitRange for the LOWER_LIMIT. It is allowed to have multiple PEBC.AllowedLimitRange objects with identical CommodityQuantities and LimitTypes. |
 
 
 ### PEBC.EnergyConstraint
@@ -240,13 +240,13 @@ Version: 0.0.1-beta
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
 | message_type | string | yes | Fixed value "PEBC.EnergyConstraint" |
-| message_id | [ID](#ID) | yes | Identifier for this message |
-| id | [ID](#ID) | yes | Identifier of this PEBC.EnergyConstraints. Must be unique in the scope of the Resource Manager, for at least the duration of the session between Resource Manager and CEM. |
+| message_id | [ID](#id) | yes | Identifier for this message |
+| id | [ID](#id) | yes | Identifier of this PEBC.EnergyConstraints. Must be unique in the scope of the Resource Manager, for at least the duration of the session between Resource Manager and CEM. |
 | valid_from | date-time (string) | yes | Moment this PEBC.EnergyConstraints information starts to be valid |
 | valid_until | date-time (string) | yes | Moment until this PEBC.EnergyConstraints information is valid. |
 | upper_average_power | number | yes | Upper average power within the time period given by valid_from and valid_until. If the duration is multiplied with this power value, then the associated upper energy content can be derived. This is the highest amount of energy the resource will consume during that period of time. |
 | lower_average_power | number | yes | Lower average power within the time period given by valid_from and valid_until. If the duration is multiplied with this power value, then the associated lower energy content can be derived. This is the lowest amount of energy the resource will consume during that period of time.   |
-| commodity_quantity | [CommodityQuantity](#CommodityQuantity) | yes | Type of power quantity which applies to upper_average_power and lower_average_power |
+| commodity_quantity | [CommodityQuantity](#commodityquantity) | yes | Type of power quantity which applies to upper_average_power and lower_average_power |
 
 
 ### PEBC.Instruction
@@ -263,12 +263,12 @@ Version: 0.0.1-beta
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
 | message_type | string | yes | Fixed value "PEBC.Instruction" |
-| message_id | [ID](#ID) | yes | Identifier for this message |
-| id | [ID](#ID) | yes | Identifier of this PEBC.Instruction. Must be unique in the scope of the Resource Manager, for at least the duration of the session between Resource Manager and CEM. |
+| message_id | [ID](#id) | yes | Identifier for this message |
+| id | [ID](#id) | yes | Identifier of this PEBC.Instruction. Must be unique in the scope of the Resource Manager, for at least the duration of the session between Resource Manager and CEM. |
 | execution_time | date-time (string) | yes | Indicates the moment the execution of the instruction shall start. |
 | abnormal_condition | boolean | yes | Indicates if this is an instruction during an abnormal condition. |
-| power_constraints_id | [ID](#ID) | yes | Identifier of the PEBC.PowerConstraints this PEBC.Instruction was based on. |
-| power_envelopes | array of [PEBC.PowerEnvelope](#PEBC.PowerEnvelope) | yes | The PEBC.PowerEnvelope(s) that should be followed by the Resource Manager. There shall be at least one PEBC.PowerEnvelope, but at most one PEBC.PowerEnvelope for each CommodityQuantity. |
+| power_constraints_id | [ID](#id) | yes | Identifier of the PEBC.PowerConstraints this PEBC.Instruction was based on. |
+| power_envelopes | array of [PEBC.PowerEnvelope](#pebcpowerenvelope) | yes | The PEBC.PowerEnvelope(s) that should be followed by the Resource Manager. There shall be at least one PEBC.PowerEnvelope, but at most one PEBC.PowerEnvelope for each CommodityQuantity. |
 
 
 ## Data structures used in PEBC messages
@@ -376,7 +376,7 @@ Version: 0.0.1-beta
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| commodity_quantity | [CommodityQuantity](#CommodityQuantity) | yes | The power quantity the value refers to |
+| commodity_quantity | [CommodityQuantity](#commodityquantity) | yes | The power quantity the value refers to |
 | value | number | yes | Power value expressed in the unit associated with the CommodityQuantity |
 
 
@@ -396,7 +396,7 @@ Version: 0.0.1-beta
 | value_lower_68PPR | number | no | The lower boundary of the range with 68 % certainty the power value is in it |
 | value_lower_95PPR | number | no | The lower boundary of the range with 95 % certainty the power value is in it |
 | value_lower_limit | number | no | The lower boundary of the range with 100 % certainty the power value is in it |
-| commodity_quantity | [CommodityQuantity](#CommodityQuantity) | yes | The power quantity the value refers to |
+| commodity_quantity | [CommodityQuantity](#commodityquantity) | yes | The power quantity the value refers to |
 
 
 ### NumberRange
@@ -421,8 +421,8 @@ Version: 0.0.1-beta
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| role | [RoleType](#RoleType) | yes | Role type of the Resource Manager for the given commodity |
-| commodity | [Commodity](#Commodity) | yes | Commodity the role refers to. |
+| role | [RoleType](#roletype) | yes | Role type of the Resource Manager for the given commodity |
+| commodity | [Commodity](#commodity) | yes | Commodity the role refers to. |
 
 
 ### PowerForecastElement
@@ -434,8 +434,8 @@ Version: 0.0.1-beta
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| duration | [Duration](#Duration) | yes | Duration of the PowerForecastElement |
-| power_values | array of [PowerForecastValue](#PowerForecastValue) | yes | The values of power that are expected for the given period of time. There shall be at least one PowerForecastValue, and at most one PowerForecastValue per CommodityQuantity. |
+| duration | [Duration](#duration) | yes | Duration of the PowerForecastElement |
+| power_values | array of [PowerForecastValue](#powerforecastvalue) | yes | The values of power that are expected for the given period of time. There shall be at least one PowerForecastValue, and at most one PowerForecastValue per CommodityQuantity. |
 
 
 ### PEBC.AllowedLimitRange
@@ -447,9 +447,9 @@ Version: 0.0.1-beta
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| commodity_quantity | [CommodityQuantity](#CommodityQuantity) | yes | Type of power quantity this PEBC.AllowedLimitRange applies to |
-| limit_type | [PEBC.PowerEnvelopeLimitType](#PEBC.PowerEnvelopeLimitType) | yes | Indicates if this ranges applies to the upper limit or the lower limit |
-| range_boundary | [NumberRange](#NumberRange) | yes | Boundaries of the power range of this PEBC.AllowedLimitRange. The CEM is allowed to choose values within this range for the power envelope for the limit as described in limit_type. The start of the range shall be smaller or equal than the end of the range.  |
+| commodity_quantity | [CommodityQuantity](#commodityquantity) | yes | Type of power quantity this PEBC.AllowedLimitRange applies to |
+| limit_type | [PEBC.PowerEnvelopeLimitType](#pebcpowerenvelopelimittype) | yes | Indicates if this ranges applies to the upper limit or the lower limit |
+| range_boundary | [NumberRange](#numberrange) | yes | Boundaries of the power range of this PEBC.AllowedLimitRange. The CEM is allowed to choose values within this range for the power envelope for the limit as described in limit_type. The start of the range shall be smaller or equal than the end of the range.  |
 | abnormal_condition_only | boolean | yes | Indicates if this PEBC.AllowedLimitRange may only be used during an abnormal condition |
 
 
@@ -462,9 +462,9 @@ Version: 0.0.1-beta
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| id | [ID](#ID) | yes | Identifier of this PEBC.PowerEnvelope. Must be unique in the scope of the Resource Manager, for at least the duration of the session between Resource Manager and CEM. |
-| commodity_quantity | [CommodityQuantity](#CommodityQuantity) | yes | Type of power quantity this PEBC.PowerEnvelope applies to |
-| power_envelope_elements | array of [PEBC.PowerEnvelopeElement](#PEBC.PowerEnvelopeElement) | yes | The elements of this PEBC.PowerEnvelope. Shall contain at least one element. Elements must be placed in chronological order. |
+| id | [ID](#id) | yes | Identifier of this PEBC.PowerEnvelope. Must be unique in the scope of the Resource Manager, for at least the duration of the session between Resource Manager and CEM. |
+| commodity_quantity | [CommodityQuantity](#commodityquantity) | yes | Type of power quantity this PEBC.PowerEnvelope applies to |
+| power_envelope_elements | array of [PEBC.PowerEnvelopeElement](#pebcpowerenvelopeelement) | yes | The elements of this PEBC.PowerEnvelope. Shall contain at least one element. Elements must be placed in chronological order. |
 
 
 ### PEBC.PowerEnvelopeElement
@@ -476,7 +476,7 @@ Version: 0.0.1-beta
 
 | Name | Type | Mandatory | Description |
 | --- | --- | --- | --- |
-| duration | [Duration](#Duration) | yes | The duration of the element |
+| duration | [Duration](#duration) | yes | The duration of the element |
 | upper_limit | number | yes | Upper power limit according to the commodity_quantity of the containing PEBC.PowerEnvelope. The lower_limit must be smaller or equal to the upper_limit. The Resource Manager is requested to keep the power values for the given commodity quantity equal to or below the upper_limit. The upper_limit shall be in accordance with the constraints provided by the Resource Manager through any PEBC.AllowedLimitRange with limit_type UPPER_LIMIT. |
 | lower_limit | number | yes | Lower power limit according to the commodity_quantity of the containing PEBC.PowerEnvelope. The lower_limit must be smaller or equal to the upper_limit. The Resource Manager is requested to keep the power values for the given commodity quantity equal to or above the lower_limit. The lower_limit shall be in accordance with the constraints provided by the Resource Manager through any PEBC.AllowedLimitRange with limit_type LOWER_LIMIT. |
 
