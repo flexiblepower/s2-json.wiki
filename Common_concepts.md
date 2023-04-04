@@ -15,3 +15,6 @@ TODO
 
 # Operation Mode
 TODO
+
+# Abnormal condition
+TODO
