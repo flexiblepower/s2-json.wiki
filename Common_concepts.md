@@ -18,3 +18,6 @@ TODO
 
 # Abnormal condition
 TODO
+
+# Costs (running costs and transition costs)
+TODO
