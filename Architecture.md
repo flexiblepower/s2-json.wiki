@@ -13,6 +13,8 @@ A device that is flexible typically has some task it needs to perform (e.g. keep
 S2 is designed with a service oriented architecture in mind. This means that S2 defines how a CEM should communicate with a RM and *what* kind of responsibilities they have, but it doesn't define *how* they should do it. For example, a CEM or a RM implementation could be very simple, but also very advanced. They could do all the work themselves, or they could connect with other systems to gather information or offload certain tasks. They can communicate with whatever system using whatever protocol. The S2 architecture extremely flexible in order to be able to accommodate as many situations as possible.
 
 ## Resource Manager (RM)
+The RM is preferably developed by the device manufacturer and implemented in the device hardware. However, the RM could also be implemented in a separate piece of hardware (e.g. a bridge), inside a HEMS device or in the cloud back-end of the manufacturer or of another party. For legacy devices which already implement an existing protocol (e.g. Modbus), the RM could also be implemented by any third party.
+
 ### Devices controlled by the RM
 To be precise, the RM doesn't necessarily represent one device, but one *source of flexibility*. Typically that is one device (e.g. a dishwasher), but it could also be multiple devices working together (e.g. a heating system consisting of a heat pump, buffer, pumps and valves). All devices connected to a RM should be able to be controlled independently from other devices in the building. If there are dependencies between two devices (e.g. two devices cannot run at the same time), they should be represented by one RM.
 
@@ -42,6 +44,7 @@ A RM is always responsible for user comfort, safe operation and durability of th
 A RM could be directly implemented inside the device, which gives it access to all the device internals. However, RM's are currently mostly implemented for existing devices that were not specifically designed for S2. In that case RM is a piece of software that runs on a computer external to the device, and communicates with the devices through any protocol that is implemented by the device. This could for example be Modbus, KNX, SPINE, BACnet, Zigbee or any proprietary protocol. Communication can be direct or indirect, for example through a cloud API. A particular RM can communicate with the device(s) it is controlling any way it likes, as long as it receives data of which it can construct energy flexibility information and is capable sending instructions to the device to alter its behavior.
 
 ## Customer Energy Manager (CEM)
+The CEM is preferably developed by the developer of the energy management system and implemented in the a separate energy management system device inside the building. However, the CEM could also be implemented in the hardware of an energy flexible device or in the cloud.
 
 ### CEM Objective
 The reason the CEM exists is to optimize the energy flexibility towards one or multiple objectives. What this objective is, is defined within the CEM implementation. It is the reason why the CEM favors one energy flexibility option over another. The RM implementations do not know and do not care what this objective is.
