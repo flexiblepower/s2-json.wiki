@@ -32,3 +32,13 @@
 
 # S2 background
 * [Why the S2 approach?](why_the_s2_approach)
+
+# Example messages
+* [PV system](Example_PV)
+* [Heat pump](Example_HP)
+* [EV charging](Example_EV)
+* [Washing machine](Example_washing_machine)
+* [Home battery](Example_battery)
+
+# Tooling
+* [S2 analyzer](S2_analyzer)
