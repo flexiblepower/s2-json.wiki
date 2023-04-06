@@ -230,7 +230,7 @@ Version: 0.0.1-beta
   <tr><th>Sent by</th><td>RM</td></tr>
   <tr><th>Description</th><td>Message informing the CEM about the energy flexibility characteristics and constraints of the resource.</td></tr>
   <tr><th>Preconditions</th><td><ul><li>The ControlType OMBC is activated</li></ul></td></tr>
-  <tr><th>Trigger</th><td>Sent immediately after the ControlType is activated, on when the SystemDescription changes (can be done in advance using "valid_from"). When the device is (temporarly) not flexible, no OMBC.SystemDescription has to be sent (or the current one can be revoked).</td></tr>
+  <tr><th>Trigger</th><td>Sent immediately after the ControlType is activated, or when the SystemDescription changes (can be done in advance using "valid_from"). When the device is (temporarly) not flexible, no OMBC.SystemDescription has to be sent (or the current one can be revoked).</td></tr>
   <tr><th>JSON Schema</th><td><a href="https://github.com/flexiblepower/s2-ws-json/blob/main/s2-json-schema/messages/OMBC.SystemDescription.schema.json">https://github.com/flexiblepower/s2-ws-json/blob/main/s2-json-schema/messages/OMBC.SystemDescription.schema.json</a></td></tr>
 </table>
 
@@ -270,7 +270,7 @@ Version: 0.0.1-beta
 <table>
   <tr><th>Type</th><td>Object</td></tr>
   <tr><th>Sent by</th><td>CEM</td></tr>
-  <tr><th>Description</th><td>Instruction from the CEM to charge to a certain operation mode and factor at a certain point in time.</td></tr>
+  <tr><th>Description</th><td>Instruction from the CEM to change to a certain operation mode and factor at a certain point in time.</td></tr>
   <tr><th>Preconditions</th><td><ul><li>The ControlType OMBC is activated</li><li>A OMBC.SystemDescription was sent (and not revoked or expired) in which the operation mode was defined.</li></ul></td></tr>
   <tr><th>Trigger</th><td>Sent when the CEM decided to change the opertion mode (or its factor) based on its internal logic.</td></tr>
   <tr><th>JSON Schema</th><td><a href="https://github.com/flexiblepower/s2-ws-json/blob/main/s2-json-schema/messages/OMBC.Instruction.schema.json">https://github.com/flexiblepower/s2-ws-json/blob/main/s2-json-schema/messages/OMBC.Instruction.schema.json</a></td></tr>
@@ -478,7 +478,7 @@ Version: 0.0.1-beta
 
 <table>
   <tr><th>Type</th><td>Object</td></tr>
-  <tr><th>Description</th><td>Message describing the static properties of a Timer. A Timer can be thought of as a countdown timer. When it is started it is active until the Duration has passed. Timers are started by Transitions, and can block Transitions while they are active. Also see TimerStatus messages.</td></tr>
+  <tr><th>Description</th><td>Object describing the static properties of a Timer. A Timer can be thought of as a countdown timer. When it is started it is active until the Duration has passed. Timers are started by Transitions, and can block Transitions while they are active. Also see TimerStatus messages.</td></tr>
 </table>
 
 | Name | Type | Mandatory | Description |
