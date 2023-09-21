@@ -338,8 +338,8 @@ Version: 0.0.2-beta
   <tr><th>Type</th><td>Object</td></tr>
   <tr><th>Sent by</th><td>RM</td></tr>
   <tr><th>Description</th><td>Message to inform the CEM about (a change in) the forecasted energy consumption from the energy storage.</td></tr>
-  <tr><th>Preconditions</th><td><ul><li>The ControlType FRBC is activated</li><li>A FRBC.SystemDescription was sent (and not revoked or expired) where the value of "provides_usage_forecast" inside the FRBC.StorageDescription was "true".</li><li>A new usage forecast has been made by the RM.</li></ul></td></tr>
-  <tr><th>Trigger</th><td></td></tr>
+  <tr><th>Preconditions</th><td><ul><li>The ControlType FRBC is activated</li><li>A FRBC.SystemDescription was sent (and not revoked or expired) where the value of "provides_usage_forecast" inside the FRBC.StorageDescription was "true".</li></ul></td></tr>
+  <tr><th>Trigger</th><td>A new usage forecast has been made by the RM.</td></tr>
   <tr><th>JSON Schema</th><td><a href="https://github.com/flexiblepower/s2-ws-json/blob/main/s2-json-schema/messages/FRBC.UsageForecast.schema.json">https://github.com/flexiblepower/s2-ws-json/blob/main/s2-json-schema/messages/FRBC.UsageForecast.schema.json</a></td></tr>
 </table>
 
