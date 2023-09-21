@@ -1,6 +1,12 @@
 # PPBC message reference
 
-Version: 0.0.1-beta
+Version: 0.0.2-beta
+
+# Overview
+
+| Messages sent by RM | Messages sent by CEM | Data structures used in messages |
+| --- | --- | --- |
+| <a href="#handshake">Handshake</a><br /><a href="#powermeasurement">PowerMeasurement</a><br /><a href="#receptionstatus">ReceptionStatus</a><br /><a href="#instructionstatusupdate">InstructionStatusUpdate</a><br /><a href="#powerforecast">PowerForecast</a><br /><a href="#resourcemanagerdetails">ResourceManagerDetails</a><br /><a href="#ppbcpowerprofiledefinition">PPBC.PowerProfileDefinition</a><br /><a href="#ppbcpowerprofilestatus">PPBC.PowerProfileStatus</a><br /><a href="#revokeobject">RevokeObject</a><br /><a href="#sessionrequest">SessionRequest</a><br /> | <a href="#handshake">Handshake</a><br /><a href="#handshakeresponse">HandshakeResponse</a><br /><a href="#selectcontroltype">SelectControlType</a><br /><a href="#receptionstatus">ReceptionStatus</a><br /><a href="#ppbcscheduleinstruction">PPBC.ScheduleInstruction</a><br /><a href="#ppbcstartinterruptioninstruction">PPBC.StartInterruptionInstruction</a><br /><a href="#ppbcendinterruptioninstruction">PPBC.EndInterruptionInstruction</a><br /><a href="#revokeobject">RevokeObject</a><br /><a href="#sessionrequest">SessionRequest</a><br /> | <a href="#id">ID</a><br /><a href="#duration">Duration</a><br /><a href="#currency">Currency</a><br /><a href="#sessionrequesttype">SessionRequestType</a><br /><a href="#revokableobjects">RevokableObjects</a><br /><a href="#energymanagementrole">EnergyManagementRole</a><br /><a href="#receptionstatusvalues">ReceptionStatusValues</a><br /><a href="#powervalue">PowerValue</a><br /><a href="#powerforecastvalue">PowerForecastValue</a><br /><a href="#role">Role</a><br /><a href="#powerforecastelement">PowerForecastElement</a><br /><a href="#ppbcpowersequencecontainer">PPBC.PowerSequenceContainer</a><br /><a href="#ppbcpowersequence">PPBC.PowerSequence</a><br /><a href="#ppbcpowersequenceelement">PPBC.PowerSequenceElement</a><br /><a href="#ppbcpowersequencecontainerstatus">PPBC.PowerSequenceContainerStatus</a><br /><a href="#roletype">RoleType</a><br /><a href="#commodity">Commodity</a><br /><a href="#commodityquantity">CommodityQuantity</a><br /><a href="#instructionstatus">InstructionStatus</a><br /><a href="#controltype">ControlType</a><br /><a href="#ppbcpowersequencestatus">PPBC.PowerSequenceStatus</a><br /> |
 
 ## PPBC messages
 
@@ -262,7 +268,7 @@ Version: 0.0.1-beta
 | power_profile_id | [ID](#id) | yes | ID of the PPBC.PowerProfileDefinition of which the PPBC.PowerSequence is being selected and scheduled by the CEM. |
 | sequence_container_id | [ID](#id) | yes | ID of the PPBC.PowerSequnceContainer of which the PPBC.PowerSequence is being selected and scheduled by the CEM. |
 | power_sequence_id | [ID](#id) | yes | ID of the PPBC.PowerSequence that is being selected and scheduled by the CEM. |
-| execution_time | date-time (string) | yes | Start time of the PPBC.PowerSequence. |
+| execution_time | date-time (string) | yes | Indicates the moment the PPBC.PowerSequence shall start. When the specified execution time is in the past, execution must start as soon as possible. |
 | abnormal_condition | boolean | yes | Indicates if this is an instruction during an abnormal condition |
 
 
@@ -285,7 +291,7 @@ Version: 0.0.1-beta
 | power_profile_id | [ID](#id) | yes | ID of the PPBC.PowerProfileDefinition of which the PPBC.PowerSequence is being interrupted by the CEM. |
 | sequence_container_id | [ID](#id) | yes | ID of the PPBC.PowerSequnceContainer of which the PPBC.PowerSequence is being interrupted by the CEM. |
 | power_sequence_id | [ID](#id) | yes | ID of the PPBC.PowerSequence that the CEM wants to interrupt. |
-| execution_time | date-time (string) | yes | Start time of the interruption of the PPBC.PowerSequence. |
+| execution_time | date-time (string) | yes | Indicates the moment the PPBC.PowerSequence shall be interrupted. When the specified execution time is in the past, execution must start as soon as possible. |
 | abnormal_condition | boolean | yes | Indicates if this is an instruction during an abnormal condition |
 
 
@@ -308,7 +314,7 @@ Version: 0.0.1-beta
 | power_profile_id | [ID](#id) | yes | ID of the PPBC.PowerProfileDefinition of which the PPBC.PowerSequence interruption is being ended by the CEM. |
 | sequence_container_id | [ID](#id) | yes | ID of the PPBC.PowerSequnceContainer of which the PPBC.PowerSequence interruption is being ended by the CEM. |
 | power_sequence_id | [ID](#id) | yes | ID of the PPBC.PowerSequence for which the CEM wants to end the interruption. |
-| execution_time | date-time (string) | yes | End time of Interruption of the PPBC.PowerSequence. |
+| execution_time | date-time (string) | yes | Indicates the moment PPBC.PowerSequence interruption shall end. When the specified execution time is in the past, execution must start as soon as possible. |
 | abnormal_condition | boolean | yes | Indicates if this is an instruction during an abnormal condition |
 
 
