@@ -12,6 +12,9 @@ In S2, a Commodity is a form of energy that can be consumed or produced by a dev
 # Control Type
 A Control Type is a way a RM can express its energy flexibility in S2. For more details see [Control Type](https://github.com/flexiblepower/s2-ws-json/wiki/Control_Types#control-types).
 
+# CommodityQuantity
+TODO
+
 # Costs (running costs and transition costs)
 When S2 talks about costs, this is never the costs of energy. Instead costs could indicate to the CEM if there are some cost associated with running in a certain mode or activating some flexibility. The logic of the CEM could take these costs into consideration. Examples could be exceptional wear and tear to the device or a contractual fee for activating flexibility.
 
