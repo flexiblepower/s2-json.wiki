@@ -1,6 +1,12 @@
 # FRBC message reference
 
-Version: 0.0.1-beta
+Version: 0.0.2-beta
+
+# Overview
+
+| Messages sent by RM | Messages sent by CEM | Data structures used in messages |
+| --- | --- | --- |
+| <a href="#handshake">Handshake</a><br /><a href="#powermeasurement">PowerMeasurement</a><br /><a href="#receptionstatus">ReceptionStatus</a><br /><a href="#instructionstatusupdate">InstructionStatusUpdate</a><br /><a href="#powerforecast">PowerForecast</a><br /><a href="#resourcemanagerdetails">ResourceManagerDetails</a><br /><a href="#frbcsystemdescription">FRBC.SystemDescription</a><br /><a href="#frbcactuatorstatus">FRBC.ActuatorStatus</a><br /><a href="#frbcstoragestatus">FRBC.StorageStatus</a><br /><a href="#frbcleakagebehaviour">FRBC.LeakageBehaviour</a><br /><a href="#frbcusageforecast">FRBC.UsageForecast</a><br /><a href="#frbcfillleveltargetprofile">FRBC.FillLevelTargetProfile</a><br /><a href="#frbctimerstatus">FRBC.TimerStatus</a><br /><a href="#revokeobject">RevokeObject</a><br /><a href="#sessionrequest">SessionRequest</a><br /> | <a href="#handshake">Handshake</a><br /><a href="#handshakeresponse">HandshakeResponse</a><br /><a href="#selectcontroltype">SelectControlType</a><br /><a href="#receptionstatus">ReceptionStatus</a><br /><a href="#frbcinstruction">FRBC.Instruction</a><br /><a href="#revokeobject">RevokeObject</a><br /><a href="#sessionrequest">SessionRequest</a><br /> | <a href="#id">ID</a><br /><a href="#duration">Duration</a><br /><a href="#currency">Currency</a><br /><a href="#sessionrequesttype">SessionRequestType</a><br /><a href="#revokableobjects">RevokableObjects</a><br /><a href="#energymanagementrole">EnergyManagementRole</a><br /><a href="#receptionstatusvalues">ReceptionStatusValues</a><br /><a href="#powervalue">PowerValue</a><br /><a href="#powerforecastvalue">PowerForecastValue</a><br /><a href="#powerrange">PowerRange</a><br /><a href="#numberrange">NumberRange</a><br /><a href="#role">Role</a><br /><a href="#transition">Transition</a><br /><a href="#timer">Timer</a><br /><a href="#powerforecastelement">PowerForecastElement</a><br /><a href="#frbcactuatordescription">FRBC.ActuatorDescription</a><br /><a href="#frbcoperationmode">FRBC.OperationMode</a><br /><a href="#frbcoperationmodeelement">FRBC.OperationModeElement</a><br /><a href="#frbcstoragedescription">FRBC.StorageDescription</a><br /><a href="#frbcleakagebehaviourelement">FRBC.LeakageBehaviourElement</a><br /><a href="#frbcusageforecastelement">FRBC.UsageForecastElement</a><br /><a href="#frbcfillleveltargetprofileelement">FRBC.FillLevelTargetProfileElement</a><br /><a href="#roletype">RoleType</a><br /><a href="#commodity">Commodity</a><br /><a href="#commodityquantity">CommodityQuantity</a><br /><a href="#instructionstatus">InstructionStatus</a><br /><a href="#controltype">ControlType</a><br /> |
 
 ## FRBC messages
 
@@ -322,7 +328,7 @@ Version: 0.0.1-beta
 | actuator_id | [ID](#id) | yes | ID of the actuator this instruction belongs to. |
 | operation_mode | [ID](#id) | yes | ID of the FRBC.OperationMode that should be activated. |
 | operation_mode_factor | number | yes | The number indicates the factor with which the FRBC.OperationMode should be configured. The factor should be greater than or equal to 0 and less or equal to 1. |
-| execution_time | date-time (string) | yes | Time when instruction should be executed. |
+| execution_time | date-time (string) | yes | Indicates the moment the execution of the instruction shall start. When the specified execution time is in the past, execution must start as soon as possible. |
 | abnormal_condition | boolean | yes | Indicates if this is an instruction during an abnormal condition. |
 
 
