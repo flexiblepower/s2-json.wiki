@@ -16,8 +16,8 @@ Version: 0.0.2-beta
   <tr><th>Type</th><td>Object</td></tr>
   <tr><th>Sent by</th><td>RM</td></tr>
   <tr><th>Description</th><td>Message for informing the CEM about a changed status of a Timer.</td></tr>
-  <tr><th>Preconditions</th><td></td></tr>
-  <tr><th>Trigger</th><td></td></tr>
+  <tr><th>Preconditions</th><td><ul><li>The ControlType DDBC is activated</li><li>A DDBC.SystemDescription was sent (and not revoked or expired) in which the Timer was defined.</li></ul></td></tr>
+  <tr><th>Trigger</th><td>Sent when the status of a Timer has changed. It is assumed that the initial state of the Timer is that it is not active (finished_at is in the past). If this is not the case when the ControlType is activated, a DDBC.TimerStatus message must be sent immedately after the initial DDBC.SystemDescrption message is sent after the activation fo the ControlType.</td></tr>
   <tr><th>JSON Schema</th><td><a href="https://github.com/flexiblepower/s2-ws-json/blob/main/s2-json-schema/messages/DDBC.TimerStatus.schema.json">https://github.com/flexiblepower/s2-ws-json/blob/main/s2-json-schema/messages/DDBC.TimerStatus.schema.json</a></td></tr>
 </table>
 
@@ -302,8 +302,8 @@ Version: 0.0.2-beta
   <tr><th>Type</th><td>Object</td></tr>
   <tr><th>Sent by</th><td>RM</td></tr>
   <tr><th>Description</th><td>Message to inform the CEM about the forecasted average demand rate.</td></tr>
-  <tr><th>Preconditions</th><td><ul><li>The ControlType DDBC is activated</li><li>A DDBC.SystemDescription was sent (and not revoked or expired) where the value of "provides_average_demand_rate_forecast" inside the DDBC.StorageDescription was "true".</li><li>A new average demand rate forecast has been made by the RM.</li></ul></td></tr>
-  <tr><th>Trigger</th><td></td></tr>
+  <tr><th>Preconditions</th><td><ul><li>The ControlType DDBC is activated</li><li>A DDBC.SystemDescription was sent (and not revoked or expired) where the value of "provides_average_demand_rate_forecast" inside the DDBC.StorageDescription was "true".</li></ul></td></tr>
+  <tr><th>Trigger</th><td>A new average demand rate forecast has been made by the RM.</td></tr>
   <tr><th>JSON Schema</th><td><a href="https://github.com/flexiblepower/s2-ws-json/blob/main/s2-json-schema/messages/DDBC.AverageDemandRateForecast.schema.json">https://github.com/flexiblepower/s2-ws-json/blob/main/s2-json-schema/messages/DDBC.AverageDemandRateForecast.schema.json</a></td></tr>
 </table>
 
