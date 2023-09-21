@@ -1,6 +1,12 @@
 # Common message reference
 
-Version: 0.0.1-beta
+Version: 0.0.2-beta
+
+# Overview
+
+| Messages sent by RM | Messages sent by CEM | Data structures used in messages |
+| --- | --- | --- |
+| <a href="#handshake">Handshake</a><br /><a href="#powermeasurement">PowerMeasurement</a><br /><a href="#receptionstatus">ReceptionStatus</a><br /><a href="#instructionstatusupdate">InstructionStatusUpdate</a><br /><a href="#powerforecast">PowerForecast</a><br /><a href="#resourcemanagerdetails">ResourceManagerDetails</a><br /><a href="#revokeobject">RevokeObject</a><br /><a href="#sessionrequest">SessionRequest</a><br /> | <a href="#handshake">Handshake</a><br /><a href="#handshakeresponse">HandshakeResponse</a><br /><a href="#selectcontroltype">SelectControlType</a><br /><a href="#receptionstatus">ReceptionStatus</a><br /><a href="#revokeobject">RevokeObject</a><br /><a href="#sessionrequest">SessionRequest</a><br /> | <a href="#id">ID</a><br /><a href="#duration">Duration</a><br /><a href="#currency">Currency</a><br /><a href="#sessionrequesttype">SessionRequestType</a><br /><a href="#revokableobjects">RevokableObjects</a><br /><a href="#energymanagementrole">EnergyManagementRole</a><br /><a href="#receptionstatusvalues">ReceptionStatusValues</a><br /><a href="#powervalue">PowerValue</a><br /><a href="#powerforecastvalue">PowerForecastValue</a><br /><a href="#role">Role</a><br /><a href="#powerforecastelement">PowerForecastElement</a><br /><a href="#roletype">RoleType</a><br /><a href="#commodity">Commodity</a><br /><a href="#commodityquantity">CommodityQuantity</a><br /><a href="#instructionstatus">InstructionStatus</a><br /><a href="#controltype">ControlType</a><br /> |
 
 ## Common messages
 
