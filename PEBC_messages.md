@@ -1,6 +1,12 @@
 # PEBC message reference
 
-Version: 0.0.1-beta
+Version: 0.0.2-beta
+
+# Overview
+
+| Messages sent by RM | Messages sent by CEM | Data structures used in messages |
+| --- | --- | --- |
+| <a href="#handshake">Handshake</a><br /><a href="#powermeasurement">PowerMeasurement</a><br /><a href="#receptionstatus">ReceptionStatus</a><br /><a href="#instructionstatusupdate">InstructionStatusUpdate</a><br /><a href="#powerforecast">PowerForecast</a><br /><a href="#resourcemanagerdetails">ResourceManagerDetails</a><br /><a href="#pebcpowerconstraints">PEBC.PowerConstraints</a><br /><a href="#pebcenergyconstraint">PEBC.EnergyConstraint</a><br /><a href="#revokeobject">RevokeObject</a><br /><a href="#sessionrequest">SessionRequest</a><br /> | <a href="#handshake">Handshake</a><br /><a href="#handshakeresponse">HandshakeResponse</a><br /><a href="#selectcontroltype">SelectControlType</a><br /><a href="#receptionstatus">ReceptionStatus</a><br /><a href="#pebcinstruction">PEBC.Instruction</a><br /><a href="#revokeobject">RevokeObject</a><br /><a href="#sessionrequest">SessionRequest</a><br /> | <a href="#id">ID</a><br /><a href="#duration">Duration</a><br /><a href="#currency">Currency</a><br /><a href="#sessionrequesttype">SessionRequestType</a><br /><a href="#revokableobjects">RevokableObjects</a><br /><a href="#energymanagementrole">EnergyManagementRole</a><br /><a href="#receptionstatusvalues">ReceptionStatusValues</a><br /><a href="#powervalue">PowerValue</a><br /><a href="#powerforecastvalue">PowerForecastValue</a><br /><a href="#numberrange">NumberRange</a><br /><a href="#role">Role</a><br /><a href="#powerforecastelement">PowerForecastElement</a><br /><a href="#pebcallowedlimitrange">PEBC.AllowedLimitRange</a><br /><a href="#pebcpowerenvelope">PEBC.PowerEnvelope</a><br /><a href="#pebcpowerenvelopeelement">PEBC.PowerEnvelopeElement</a><br /><a href="#roletype">RoleType</a><br /><a href="#commodity">Commodity</a><br /><a href="#commodityquantity">CommodityQuantity</a><br /><a href="#instructionstatus">InstructionStatus</a><br /><a href="#controltype">ControlType</a><br /><a href="#pebcpowerenvelopelimittype">PEBC.PowerEnvelopeLimitType</a><br /><a href="#pebcpowerenvelopeconsequencetype">PEBC.PowerEnvelopeConsequenceType</a><br /> |
 
 ## PEBC messages
 
@@ -244,8 +250,8 @@ Version: 0.0.1-beta
 | id | [ID](#id) | yes | Identifier of this PEBC.EnergyConstraints. Must be unique in the scope of the Resource Manager, for at least the duration of the session between Resource Manager and CEM. |
 | valid_from | date-time (string) | yes | Moment this PEBC.EnergyConstraints information starts to be valid |
 | valid_until | date-time (string) | yes | Moment until this PEBC.EnergyConstraints information is valid. |
-| upper_average_power | number | yes | Upper average power within the time period given by valid_from and valid_until. If the duration is multiplied with this power value, then the associated upper energy content can be derived. This is the highest amount of energy the resource will consume during that period of time. |
-| lower_average_power | number | yes | Lower average power within the time period given by valid_from and valid_until. If the duration is multiplied with this power value, then the associated lower energy content can be derived. This is the lowest amount of energy the resource will consume during that period of time.   |
+| upper_average_power | number | yes | Upper average power within the time period given by valid_from and valid_until. If the duration is multiplied with this power value, then the associated upper energy content can be derived. This is the highest amount of energy the resource will consume during that period of time. The Power Envelope created by the CEM must allow at least this much energy consumption (in case the number is positive). Must be greater than or equal to lower_average_power, and can be negative in case of energy production. |
+| lower_average_power | number | yes | Lower average power within the time period given by valid_from and valid_until. If the duration is multiplied with this power value, then the associated lower energy content can be derived. This is the lowest amount of energy the resource will consume during that period of time. The Power Envelope created by the CEM must allow at least this much energy production (in case the number is negative). Must be greater than or equal to lower_average_power, and can be negative in case of energy production. |
 | commodity_quantity | [CommodityQuantity](#commodityquantity) | yes | Type of power quantity which applies to upper_average_power and lower_average_power |
 
 
@@ -265,7 +271,7 @@ Version: 0.0.1-beta
 | message_type | string | yes | Fixed value "PEBC.Instruction" |
 | message_id | [ID](#id) | yes | Identifier for this message |
 | id | [ID](#id) | yes | Identifier of this PEBC.Instruction. Must be unique in the scope of the Resource Manager, for at least the duration of the session between Resource Manager and CEM. |
-| execution_time | date-time (string) | yes | Indicates the moment the execution of the instruction shall start. |
+| execution_time | date-time (string) | yes | Indicates the moment the execution of the instruction shall start. When the specified execution time is in the past, execution must start as soon as possible. |
 | abnormal_condition | boolean | yes | Indicates if this is an instruction during an abnormal condition. |
 | power_constraints_id | [ID](#id) | yes | Identifier of the PEBC.PowerConstraints this PEBC.Instruction was based on. |
 | power_envelopes | array of [PEBC.PowerEnvelope](#pebcpowerenvelope) | yes | The PEBC.PowerEnvelope(s) that should be followed by the Resource Manager. There shall be at least one PEBC.PowerEnvelope, but at most one PEBC.PowerEnvelope for each CommodityQuantity. |
