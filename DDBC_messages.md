@@ -236,8 +236,8 @@ Version: 0.0.2-beta
   <tr><th>Type</th><td>Object</td></tr>
   <tr><th>Sent by</th><td>RM</td></tr>
   <tr><th>Description</th><td>Message informing the CEM about the structure, behaviour and contstrainst of the resource. These properties can be updated by the RM, but for many devices they are static.</td></tr>
-  <tr><th>Preconditions</th><td></td></tr>
-  <tr><th>Trigger</th><td></td></tr>
+  <tr><th>Preconditions</th><td><ul><li>The ControlType DDBC is activated</li></ul></td></tr>
+  <tr><th>Trigger</th><td>Sent immediately after the ControlType is activated, or when the SystemDescription changes (can be done in advance using "valid_from"). When the device is (temporarly) not flexible, no DDBC.SystemDescription has to be sent (or the current one can be revoked).</td></tr>
   <tr><th>JSON Schema</th><td><a href="https://github.com/flexiblepower/s2-ws-json/blob/main/s2-json-schema/messages/DDBC.SystemDescription.schema.json">https://github.com/flexiblepower/s2-ws-json/blob/main/s2-json-schema/messages/DDBC.SystemDescription.schema.json</a></td></tr>
 </table>
 
@@ -257,8 +257,8 @@ Version: 0.0.2-beta
   <tr><th>Type</th><td>Object</td></tr>
   <tr><th>Sent by</th><td>RM</td></tr>
   <tr><th>Description</th><td>Message to inform the CEM about a change in the status of an actuator.</td></tr>
-  <tr><th>Preconditions</th><td></td></tr>
-  <tr><th>Trigger</th><td></td></tr>
+  <tr><th>Preconditions</th><td><ul><li>The ControlType DDBC is activated</li><li>A DDBC.SystemDescription was sent (and not revoked or expired) in which the actuator was defined.</li></ul></td></tr>
+  <tr><th>Trigger</th><td>The status of an Actuator changes. Also has te be sent immedately after a new DDBC.SystemDestription becomes active.</td></tr>
   <tr><th>JSON Schema</th><td><a href="https://github.com/flexiblepower/s2-ws-json/blob/main/s2-json-schema/messages/DDBC.ActuatorStatus.schema.json">https://github.com/flexiblepower/s2-ws-json/blob/main/s2-json-schema/messages/DDBC.ActuatorStatus.schema.json</a></td></tr>
 </table>
 
@@ -279,8 +279,8 @@ Version: 0.0.2-beta
   <tr><th>Type</th><td>Object</td></tr>
   <tr><th>Sent by</th><td>CEM</td></tr>
   <tr><th>Description</th><td>Instruction from the CEM to change to a certain operation mode and factor at a certain point in time.</td></tr>
-  <tr><th>Preconditions</th><td></td></tr>
-  <tr><th>Trigger</th><td></td></tr>
+  <tr><th>Preconditions</th><td><ul><li>The ControlType DDBC is activated</li><li>A DDBC.SystemDescription was sent (and not revoked or expired) in which the actuator and operation mode was defined.</li></ul></td></tr>
+  <tr><th>Trigger</th><td>Sent when the CEM decided to change the opertion mode (or its factor) based on its internal logic.</td></tr>
   <tr><th>JSON Schema</th><td><a href="https://github.com/flexiblepower/s2-ws-json/blob/main/s2-json-schema/messages/DDBC.Instruction.schema.json">https://github.com/flexiblepower/s2-ws-json/blob/main/s2-json-schema/messages/DDBC.Instruction.schema.json</a></td></tr>
 </table>
 
@@ -302,7 +302,7 @@ Version: 0.0.2-beta
   <tr><th>Type</th><td>Object</td></tr>
   <tr><th>Sent by</th><td>RM</td></tr>
   <tr><th>Description</th><td>Message to inform the CEM about the forecasted average demand rate.</td></tr>
-  <tr><th>Preconditions</th><td></td></tr>
+  <tr><th>Preconditions</th><td><ul><li>The ControlType DDBC is activated</li><li>A DDBC.SystemDescription was sent (and not revoked or expired) where the value of "provides_average_demand_rate_forecast" inside the DDBC.StorageDescription was "true".</li><li>A new average demand rate forecast has been made by the RM.</li></ul></td></tr>
   <tr><th>Trigger</th><td></td></tr>
   <tr><th>JSON Schema</th><td><a href="https://github.com/flexiblepower/s2-ws-json/blob/main/s2-json-schema/messages/DDBC.AverageDemandRateForecast.schema.json">https://github.com/flexiblepower/s2-ws-json/blob/main/s2-json-schema/messages/DDBC.AverageDemandRateForecast.schema.json</a></td></tr>
 </table>
