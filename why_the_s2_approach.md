@@ -11,19 +11,25 @@ S2 makes one very clear separation of responsibilities: The RM is concerned with
 These are the design principles that have led to the S2 protocol as it is today.
 
 ### Energy flexibility from the built environment can only be successful if there is interoperability
-todo
+In the built environment there is a huge potential for energy flexibility. But unlocking that energy flexibility is a huge challenge, since there are so many types devices out there (EV charging, heat pumps, batteries...), so many different brands of devices, and almost as many different protocols and specifications to communicate with the device. And on top of all of that, what you want to do with that flexibility highly depends on local incentives and regulations, which would require different EMS implementations. The biggest challenge is allowing all these different devices to communicate with all these different EMS's.
 
-### We won't settle on one energy flexibility utilization mechanism
-todo
+S2 aims to solve this interoperability issue. It's not a solution for only EV charging, or only heat pumps, or only for time of use tariffs; it's a solution for any form of flexibility. That's why S2 doesn't aim to model any small mechanism any device has to deviate from its normal behavior; instead it tries to capture the majority of the energy flexibility without being overly complex to implement. It's aimed to allow any energy flexibility use case to be implemented with any device; not necessary to squeeze every last drop of energy flexibility out of every device.
 
-### A protocol can only be successful if it is easy to understand
-todo
+However...
 
 ### Energy flexibility is scarce and valuable
-todo
+The energy transition will introduce a huge need for energy flexibility. A need that is currently not fulfilled. If we go through the trouble of unlocking energy flexibility, we need to make it count. For the power grid, and for the consumer. That is why S2 doesn't oversimplify things and uses models that are maybe easy to implement, but also lose most of its power. S2 is the result of many years of experimenting, and a lot of care has been spent on making S2 not too complex, but not too simple as well.
+
+### We won't settle on one energy flexibility utilization mechanism
+There any many things you could do with energy flexibility, with a huge variety in complexity. Increase self-consumption, participate in a Virtual Power Plant, participate in a Peer-2-peer energy market... S2 was designed with the assumption that the mechanisms we use for unlocking energy flexibility will keep on changing while we go through the energy transition. New use case will pop-up, new business models we be created, new contracts will be offered to consumers. In addition, new technologies will be developed. Technologies as blockchain and AI might have a huge impact on the use cases we will have for energy flexibility in the future.
+
+The only way we can make all these innovation reality, without requiring the consumer to buy new hardware every time something changes, is if we have a solid basis on which we could implement every step in the evolution of energy flexibility. S2 was designed to be that solid basis, by not making any assumptions on the mechanism that will be used or the use cases it will be used for.
+
+### A protocol can only be successful if it is easy to understand
+S2 was carefully designed to be not too complex to understand and implement, but at the same time to be powerful enough to communicate as much as possible energy flexibility to the EMS. S2 is the result of years of experimentation and making adjustments, until a level of complexity was reached that felt juuust right.
 
 ### A protocol can only be successful if it doesn't tell you how to do your job
-todo
+S2 is merely a language to communicate energy flexibility. It tells you how a CEM and a RM should talk to each other and what their responsibilities are, but it doesn't say anything on how they should be implemented or what they should do. It also doesn't tell you where technology should be deployed (e.g. locally or in the cloud). It gives every party involved the total freedom to use any technology, architecture, other protocols or business model they feel is right for them. That's the only way we can make sure innovation can still happen in the future. S2 is a minimal set of rules for communicating with each other; what you'll do with it is completely up to you.
 
 ### The device is always in charge
 todo
