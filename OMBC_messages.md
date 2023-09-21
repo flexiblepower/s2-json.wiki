@@ -1,6 +1,12 @@
 # OBMC message reference
 
-Version: 0.0.1-beta
+Version: 0.0.2-beta
+
+# Overview
+
+| Messages sent by RM | Messages sent by CEM | Data structures used in messages |
+| --- | --- | --- |
+| <a href="#handshake">Handshake</a><br /><a href="#powermeasurement">PowerMeasurement</a><br /><a href="#receptionstatus">ReceptionStatus</a><br /><a href="#instructionstatusupdate">InstructionStatusUpdate</a><br /><a href="#powerforecast">PowerForecast</a><br /><a href="#resourcemanagerdetails">ResourceManagerDetails</a><br /><a href="#ombcsystemdescription">OMBC.SystemDescription</a><br /><a href="#ombcstatus">OMBC.Status</a><br /><a href="#ombctimerstatus">OMBC.TimerStatus</a><br /><a href="#revokeobject">RevokeObject</a><br /><a href="#sessionrequest">SessionRequest</a><br /> | <a href="#handshake">Handshake</a><br /><a href="#handshakeresponse">HandshakeResponse</a><br /><a href="#selectcontroltype">SelectControlType</a><br /><a href="#receptionstatus">ReceptionStatus</a><br /><a href="#ombcinstruction">OMBC.Instruction</a><br /><a href="#revokeobject">RevokeObject</a><br /><a href="#sessionrequest">SessionRequest</a><br /> | <a href="#id">ID</a><br /><a href="#duration">Duration</a><br /><a href="#currency">Currency</a><br /><a href="#sessionrequesttype">SessionRequestType</a><br /><a href="#revokableobjects">RevokableObjects</a><br /><a href="#energymanagementrole">EnergyManagementRole</a><br /><a href="#receptionstatusvalues">ReceptionStatusValues</a><br /><a href="#powervalue">PowerValue</a><br /><a href="#powerforecastvalue">PowerForecastValue</a><br /><a href="#powerrange">PowerRange</a><br /><a href="#numberrange">NumberRange</a><br /><a href="#role">Role</a><br /><a href="#transition">Transition</a><br /><a href="#timer">Timer</a><br /><a href="#powerforecastelement">PowerForecastElement</a><br /><a href="#ombcoperationmode">OMBC.OperationMode</a><br /><a href="#roletype">RoleType</a><br /><a href="#commodity">Commodity</a><br /><a href="#commodityquantity">CommodityQuantity</a><br /><a href="#instructionstatus">InstructionStatus</a><br /><a href="#controltype">ControlType</a><br /> |
 
 ## OBMC messages
 
@@ -281,7 +287,7 @@ Version: 0.0.1-beta
 | message_type | string | yes | Fixed value "OMBC.Instruction" |
 | message_id | [ID](#id) | yes | Identifier for this message |
 | id | [ID](#id) | yes | ID of the instruction. Must be unique in the scope of the Resource Manager, for at least the duration of the session between Resource Manager and CEM. |
-| execution_time | date-time (string) | yes | Time when instruction should be executed. |
+| execution_time | date-time (string) | yes | Indicates the moment the execution of the instruction shall start. When the specified execution time is in the past, execution must start as soon as possible. |
 | operation_mode_id | [ID](#id) | yes | ID of the OMBC.OperationMode that should be activated |
 | operation_mode_factor | number | yes | The number indicates the factor with which the OMBC.OperationMode should be configured. The factor should be greater than or equal than 0 and less or equal to 1. |
 | abnormal_condition | boolean | yes | Indicates if this is an instruction during an abnormal condition |
