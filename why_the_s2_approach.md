@@ -32,10 +32,18 @@ S2 was carefully designed to be not too complex to understand and implement, but
 S2 is merely a language to communicate energy flexibility. It tells you how a CEM and a RM should talk to each other and what their responsibilities are, but it doesn't say anything on how they should be implemented or what they should do. It also doesn't tell you where technology should be deployed (e.g. locally or in the cloud). It gives every party involved the total freedom to use any technology, architecture, other protocols or business model they feel is right for them. That's the only way we can make sure innovation can still happen in the future. S2 is a minimal set of rules for communicating with each other; what you'll do with it is completely up to you.
 
 ### The device is always in charge
-todo
+The device manufacturer is always in charge of a safe operation and user comfort. Manufacturers probably won't like it if customer complain to them their device doesn't function as intended, while the cause of the problem is an EMS that sent wrong instructions. That's why in S2, an EMS is never directly controlled by the device. You can think of it as suggestions, that the device under normal conditions should accept, but never is obliged to.
+
+The combination of device and RM can determine the amount of control from the EMS in two ways:
+
+* The RM informs the CEM what kind of instructions it is allow to send the RM (what that looks like depends on the Control Type). And the device can change this at any moment in case something changes. A correct CEM implementation will never send instructions the device doesn't want to receive.
+* Even then, a RM can always reject instructions from the CEM for whatever reason.
 
 ### Focus on one thing and do it well
-todo
+When creating a communication protocol for smart devices there is always the temptation of including just a little more functionality that would be very useful, such as information about EV charging sessions, meter readings, billing, power quality, debugging... But that's not what S2 does. S2 to aims to do one thing and do that really well: communicating energy flexibility information and its activation. When it comes to interoperability, less is more. By specifying less, S2 needs less assumptions or what systems look like or aim to do and the broader it can be applied. And becomes easier to implement.
+
+You are free to use or specify any other form of communication parallel to S2. Do whatever makes sense in your context.
+
 
 ## Frequently asked questions
 These are some frequently asked questions regarding the design decisions of S2.
