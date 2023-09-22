@@ -46,7 +46,7 @@ You are free to use or specify any other form of communication parallel to S2. D
 
 
 ## Frequently asked questions
-These are some frequently asked questions regarding the design decisions of S2.
+These are some frequently asked questions regarding the design decisions of S2. Do you have a question as well? Feel free to [open an issue](https://github.com/flexiblepower/s2-ws-json/issues/new).
 
 ### Can I use S2 to aggregate multiple devices into one virtual device?
 Short answer: You shouldn't (but we're also not stopping you if you really want to)
