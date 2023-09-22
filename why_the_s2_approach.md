@@ -29,7 +29,7 @@ The only way we can make all these innovation reality, without requiring the con
 S2 was carefully designed to be not too complex to understand and implement, but at the same time to be powerful enough to communicate as much as possible energy flexibility to the EMS. S2 is the result of years of experimentation and making adjustments, until a level of complexity was reached that felt juuust right.
 
 ### A protocol can only be successful if it doesn't tell you how to do your job
-S2 is merely a language to communicate energy flexibility. It tells you how a CEM and a RM should talk to each other and what their responsibilities are, but it doesn't say anything on how they should be implemented or what they should do. It also doesn't tell you where technology should be deployed (e.g. locally or in the cloud). It gives every party involved the total freedom to use any technology, architecture, other protocols or business model they feel is right for them. That's the only way we can make sure innovation can still happen in the future. S2 is a minimal set of rules for communicating with each other; what you'll do with it is completely up to you.
+S2 is merely a language to communicate energy flexibility. It tells you how a CEM and a RM should talk to each other and what their responsibilities are, but it doesn't say anything on how they should be implemented, what they should do or who they are allowed to talk to. It also doesn't tell you where technology should be deployed (e.g. locally or in the cloud). It gives every party involved the total freedom to use any technology, architecture, other protocols or business model they feel is right for them. That's the only way we can make sure innovation can still happen in the future. S2 is a minimal set of rules for communicating with each other; what you'll do with it is completely up to you.
 
 ### The device is always in charge
 The device manufacturer is always in charge of a safe operation and user comfort. Manufacturers probably won't like it if customer complain to them their device doesn't function as intended, while the cause of the problem is an EMS that sent wrong instructions. That's why in S2, an EMS is never directly controlled by the device. You can think of it as suggestions, that the device under normal conditions should accept, but never is obliged to.
@@ -49,10 +49,12 @@ You are free to use or specify any other form of communication parallel to S2. D
 These are some frequently asked questions regarding the design decisions of S2.
 
 ### Can I use S2 to aggregate multiple devices into one virtual device?
-Short answer: no.
+Short answer: You shouldn't (but we're also not stopping you if you really want to)
 
 The idea of cascading CEMs in quite appealing. A CEM uses S2 to talk to another CEM, that represents itself towards the first CEM as if it was a RM. The second CEM controls multiple devices, or maybe even more CEMs. These designs are very common in computing science. For example, a directory contains files, but could also contain another directory, which could contain files and directories and so on.
 
 Unfortunately, this doesn't work for S2. One of the main principles on S2 is to remain agnostic for the energy flexibility utilization mechanism. When you want to represent multiple devices in one S2 session, that means you must aggregate them. Aggregation, by definition, means you have to throw away some information. You can do that if you know what your objective is and what is relevant for your objective, and what is not. But within S2 we don't know what the objective is, because we want to remain agnostic towards the energy flexibility utilization system. In other words, we can't throw away information because we don't know what we can throw away. It is impossible to aggregate energy flexibility in such a way that limits your options further down the line.
 
 In the S2 architecture the CEM implementation does know what the objective is. If you want or need to aggregate flexibility, you can do that within the CEM or any of the systems behind the CEM.
+
+If you really want to however, you can probably aggregate some the energy flexibility of a group of devices and communicate the aggregated flexibility with PEBC or PPBC. This would require some creativity, and would come at the cost having less control over the energy flexibility, which would decrease its value for many use cases.
