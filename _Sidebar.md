@@ -14,8 +14,9 @@
 
 # S2 WebSockets JSON implementation of S2 standard
 * [WebSockets](WebSockets)
-  * [Discovery scenarios](discovery_scenarios)
-  * [Security options](WS_Security_options)
+  * [Cloud-cloud](Cloud-cloud)
+  * [Cloud-local](Cloud-local)
+  * [Local-local](Local-local)
   * [Dealing with errors](WS_Dealing_errors)
   * [JSON protocol specification for S2 WebSockets](https://github.com/flexiblepower/s2-ws-json)
 
