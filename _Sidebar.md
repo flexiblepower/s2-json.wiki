@@ -41,4 +41,4 @@
 # Tooling
 https://github.com/flexiblepower/s2-ws-json
 * [S2 analyzer](https://github.com/flexiblepower/s2-analyzer)
-* [s2-ws-json (WebSockets and JSON protocol specification)](https://github.com/flexiblepower/s2-ws-json)
+* [WebSockets and JSON protocol specification](https://github.com/flexiblepower/s2-ws-json)
