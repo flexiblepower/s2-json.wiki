@@ -1,5 +1,6 @@
 # S2 Introduction
 * [S2 Introduction](Home)
+* [Why the S2 approach?](why_the_s2_approach)
 
 # S2 concepts explained
 * [Architecture](Architecture)
@@ -29,9 +30,6 @@
 * [OMBC](OMBC_messages)
 * [FRBC](FRBC_messages)
 * [DDBC](DDBC_messages)
-
-# S2 background
-* [Why the S2 approach?](why_the_s2_approach)
 
 # Example messages
 * [PV system](Example_PV)
