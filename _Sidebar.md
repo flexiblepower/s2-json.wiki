@@ -39,4 +39,4 @@
 * [Home battery](Example_battery)
 
 # Tooling
-* [S2 analyzer](S2_analyzer)
+* [S2 analyzer](https://github.com/flexiblepower/s2-analyzer)
