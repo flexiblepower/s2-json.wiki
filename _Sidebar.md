@@ -14,10 +14,10 @@
 
 # S2 WebSockets JSON implementation of S2 standard
 * [WebSockets](WebSockets)
-* [Discovery](WS_Security_options)
-* [Security options](WS_Security_options)
-* [Dealing with errors](WS_Dealing_errors)
-* [WebSockets and JSON protocol specification](https://github.com/flexiblepower/s2-ws-json)
+  * [Discovery](WS_Security_options)
+  * [Security options](WS_Security_options)
+  * [Dealing with errors](WS_Dealing_errors)
+  * [WebSockets and JSON protocol specification](https://github.com/flexiblepower/s2-ws-json)
 
 # Message interactions
 * [State of communication](State_of_communication)
