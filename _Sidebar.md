@@ -39,7 +39,6 @@
 * [Home battery](Example_battery)
 
 # Tooling
-https://github.com/flexiblepower/s2-ws-json
 * [S2 analyzer](https://github.com/flexiblepower/s2-analyzer)
 * [WebSockets and JSON protocol specification](https://github.com/flexiblepower/s2-ws-json)
 * [S2 python](https://github.com/flexiblepower/s2-python)
