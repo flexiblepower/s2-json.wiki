@@ -12,7 +12,7 @@
   * [FRBC](FRBC_concepts)
   * [DDBC](DDBC_concepts)
 
-# WebSockets implementation of S2 standard
+# S2 WebSockets JSON implementation of S2 standard
 * [WebSockets](WebSockets)
 * [Discovery](WS_Security_options)
 * [Security options](WS_Security_options)
