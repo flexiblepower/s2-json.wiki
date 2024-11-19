@@ -7,5 +7,5 @@ Both an S2 resource (resource manager) and energy management system run in the c
 # cloud-local
 A hybrid scenario where one of either the resource manager (an S2 resource) or the engery management system are running S2 locally and the other is running in the cloud
 
-# local-local (Mente)
-a local LAN scenario where both S2 resource and energy management system are running on the same local network.
+# local-local
+A local LAN scenario where both S2 resource and energy management system are running on the same local network.
