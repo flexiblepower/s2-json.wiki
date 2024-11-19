@@ -1,0 +1,2 @@
+s2-ws-json is A WebSockets and JSON based protocol specification implementing the EN50491-12-2 "S2" standard for home and building energy management.
+This section describes more details surrounding the implentation.
