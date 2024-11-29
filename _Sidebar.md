@@ -8,9 +8,10 @@
 * [Control Types](Control_Types)
   * [PEBC](PEBC_concepts)
   * [PPBC](PPBC_concepts)
-  * [OMBC](OMBC_concepts)
-  * [FRBC](FRBC_concepts)
-  * [DDBC](DDBC_concepts)
+  * [Operation Mode based Control Types](Operation_modes)
+    * [OMBC](OMBC_concepts)
+    * [FRBC](FRBC_concepts)
+    * [DDBC](DDBC_concepts)
 
 # S2 WebSockets JSON implementation of S2 standard
 * [WebSockets](WebSockets)
