@@ -27,7 +27,12 @@ The following sequence diagram is an example of what a message exchange between 
 
 First an overview of the messages is presented graphically, next sections will describe the example messages in more detail.
 
-[plantUML diagram]
+### Communication between the PV installation and the Resource Manager (RM)
+For the RM to work correctly, some information is required to fill in the messages between the RM and the CEM.
+
+The diagram below depicts this process.
+
+![POxFIWD138VlynIX5nLg7w285CH33mLPmPENT3QjWPbacScqrQStMojqzPO_l-zBLjMmMCif65iYM0iRO-8lWgWvD-68nYgm9JiI2TW7GRS1bFvSlhm1YpjIEiV2pU0wZZoW63mzRy9rtqtRcSDhEL0nAZF0wh8GH8r0VUZfkK-MqvT4A4x-kVnofGh1Pm_tZoFyIq2hB7lWImI6e](https://github.com/user-attachments/assets/b4b27f0b-8419-4e08-9c76-2ab14410e13f)
 
 <details>
 
@@ -35,6 +40,34 @@ Image generated using the following PlantUML code:
 
 ```
 @startuml
+title Initialize communication between the RM and the PV installation
+'participant CEM
+participant RM
+participant "PV Inverter" as PV
+
+note over RM, PV: Initialize connection between RM and PV Inverter
+
+RM <-> PV: connect using inverter protocol
+PV -> RM: Send constraints, \ne.g. maximum production power
+loop every x seconds
+PV -> RM: Send PV measurements
+PV -> RM: Send forecasts (if available)
+end loop
+@enduml
+```
+</details>
+
+### Communication between de RM of the PV installation and a CEM
+
+[intro]
+
+![XPBDRjGm4CVlVeevWWGy00TKcXgnKjD4IMcFgwap5AlEJB37BUNfiNSl5hjIJr7-7_EpxBb8Yb7p6enw3GJs3wvR-JfPrypUeNfXU21z8MBeR0_82qmzo4z06EzWnqanX4FER1ZLExyXQyss_wLZ38iIo3F5wdueqcUufuTPt1DfGJAJKrgCgPoFNmx-zy9Bl_29p5IrKcp5iyc9q](https://github.com/user-attachments/assets/0c34f824-39be-4619-a4fe-864032b52a02)
+
+<details>
+@startuml
+title Example communication between CEM and RM of a PV Installation
+participant CEM
+participant RM
 
 note over CEM, RM: WebSocket connected
 
@@ -45,23 +78,18 @@ CEM -> RM: HandshakeResponse
 note over CEM, RM: Initialized
 
 RM -> CEM: ResourceManagerDetails
-CEM -> RM: SelectControlType
+CEM -> RM: SelectControlType(POWER_ENVELOPE_BASED_CONTROL)
 
-note over CEM, RM: ControlType activated
+note over CEM, RM: ControlType PEBC activated
 
-RM -> CEM: FRBC.SystemDescription
-RM -> CEM: FRBC.LeakageBehaviour
+RM -> CEM: PEBC.EnergyConstraint
+RM -> CEM: PEBC.PowerConstraint
 
 loop in no particular order
 RM -> CEM: PowerMeasurement
+RM -> CEM: PowerForecast
 
-RM -> CEM: FRBC.ActuatorStatus
-RM -> CEM: FRBC.StorageStatus
-RM -> CEM: FRBC.TimerStatus
-
-RM -> CEM: FRBC.UsageForecast
-
-CEM -> RM: FRBC.Instruction
+CEM -> RM: PEBC.Instruction
 RM -> CEM: InstructionStatusUpdate
 end loop
 
@@ -70,8 +98,6 @@ RM -> CEM: SessionRequest
 note over CEM, RM: WebSocket disconnected
 
 @enduml
-```
-
 </details>
 
 
