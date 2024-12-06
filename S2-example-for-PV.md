@@ -61,9 +61,13 @@ end loop
 
 [intro]
 
-![XPBDRjGm4CVlVeevWWGy00TKcXgnKjD4IMcFgwap5AlEJB37BUNfiNSl5hjIJr7-7_EpxBb8Yb7p6enw3GJs3wvR-JfPrypUeNfXU21z8MBeR0_82qmzo4z06EzWnqanX4FER1ZLExyXQyss_wLZ38iIo3F5wdueqcUufuTPt1DfGJAJKrgCgPoFNmx-zy9Bl_29p5IrKcp5iyc9q](https://github.com/user-attachments/assets/0c34f824-39be-4619-a4fe-864032b52a02)
+![XL9DRzGm4BtxLupK2qY0k27j0PLkWq3gDb5IsWD2grbdDclLiOqzRYdQ7yyuHSX04QSeC-_ZsS-dYJ5odgrYmvQW-OPpaA_syvoTqSZ6EzWHtnCvM3SRG3T2lm6_1uJk6ZuwKR1smQaWMaQRW8uBjluNZbBECu6_erYsBsIqWXlQ3LxV4ekbSwIPHgMApykto_w3-AK3tfBgoqo8z](https://github.com/user-attachments/assets/371bba14-9676-44ce-a60e-1be635815db1)
+
 
 <details>
+PlantUML code for this diagram:
+
+```
 @startuml
 title Example communication between CEM and RM of a PV Installation
 participant CEM
@@ -75,29 +79,33 @@ CEM -> RM: Handshake
 RM -> CEM: Handshake
 CEM -> RM: HandshakeResponse
 
-note over CEM, RM: Initialized
+note over CEM, RM #lightblue: Initialized
 
 RM -> CEM: ResourceManagerDetails
 CEM -> RM: SelectControlType(POWER_ENVELOPE_BASED_CONTROL)
 
-note over CEM, RM: ControlType PEBC activated
-
+note over CEM, RM #lightgreen: ControlType PEBC activated 
+|||
+group #fff0b7 Send power or energy constraints of this PV Installation 
 RM -> CEM: PEBC.EnergyConstraint
 RM -> CEM: PEBC.PowerConstraint
-
+end
+|||
 loop in no particular order
+
 RM -> CEM: PowerMeasurement
-RM -> CEM: PowerForecast
+RM --> CEM: PowerForecast [Optional]
 
 CEM -> RM: PEBC.Instruction
 RM -> CEM: InstructionStatusUpdate
 end loop
-
+|||
 RM -> CEM: SessionRequest
 
 note over CEM, RM: WebSocket disconnected
 
 @enduml
+```
 </details>
 
 
