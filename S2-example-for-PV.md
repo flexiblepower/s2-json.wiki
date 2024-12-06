@@ -19,6 +19,7 @@ S2 supports five different control types for flexibility (and one for no control
 |--------------------|:--------------:|---------|
 | No control possible |  NOT_CONTROLABLE  | As there is no way to control this PV installation, the `NOT_CONTROLABLE` ControlType should be selected. Although nothing can be controlled, devices can still send `PowerMeasurement`s and `PowerForecast`s |
 | Set maximum output power | POWER_ENVELOPE_BASED_CONTROL (PEBC) | Based on the constraints of the PV installation (e.g. the minimum and maximum power output of the inverter), the CEM can provide the Resource Manager of the PV installation a PowerEnvelope that describes the minimum (usually 0) and maximum (e.g. -2kW, negative for production) that the inverter of the PV installation should produce  |
+| Turn on or off | Operation Mode Based Control | Operation mode based control allows to model the PV Inverter as a state machine |
 
 ## Example of controlling an PV inverter using Power Envelope Based control (PEBC)
 This example describes how a PV interter can expose its curtailment capabilities to the CEM and let the CEM control this inverter by sending it messages that will ask it to curtail itself.
