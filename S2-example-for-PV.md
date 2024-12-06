@@ -23,7 +23,7 @@ S2 supports five different control types for flexibility (and one for no control
 ## Example of controlling an PV inverter using Power Envelope Based control (PEBC)
 This example describes how a PV interter can expose its curtailment capabilities to the CEM and let the CEM control this inverter by sending it messages that will ask it to curtail itself.
 
-The following sequence diagram is an example of what a message exchange between a CEM and RM could look like, but messages could also be sent in a different order (see also [State of communication](https://github.com/flexiblepower/s2-ws-json/wiki/State_of_communication) and the [FRBC Message reference](https://github.com/flexiblepower/s2-ws-json/wiki/FRBC_messages)). ReceptionStatus messages are omitted for readability.
+The following sequence diagram is an example of what a message exchange between a CEM and RM could look like, but messages could also be sent in a different order (see also [State of communication](https://github.com/flexiblepower/s2-ws-json/wiki/State_of_communication) and the [PEBC Message reference](https://github.com/flexiblepower/s2-ws-json/wiki/PEBC_messages)). ReceptionStatus messages are omitted for readability.
 
 First an overview of the messages is presented graphically, next sections will describe the example messages in more detail.
 
