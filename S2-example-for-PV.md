@@ -61,7 +61,7 @@ end loop
 
 [intro]
 
-![XL9DRzGm4BtxLupK2qY0k27j0PLkWq3gDb5IsWD2grbdDclLiOqzRYdQ7yyuHSX04QSeC-_ZsS-dYJ5odgrYmvQW-OPpaA_syvoTqSZ6EzWHtnCvM3SRG3T2lm6_1uJk6ZuwKR1smQaWMaQRW8uBjluNZbBECu6_erYsBsIqWXlQ3LxV4ekbSwIPHgMApykto_w3-AK3tfBgoqo8z](https://github.com/user-attachments/assets/371bba14-9676-44ce-a60e-1be635815db1)
+![XLDDRnCn4BtlhnYf5v00SKFA0LM4e7A8Y9821yfXiZkxiUArZJrkMfGVpqmS8gS4zHJ5y_m-dcUl4sFaFDg63Lk2sGEEGNvRFuxPcHRPU0ThuXsHW-bi3kWwMCx1zu2m-0QVdJ1OUy0rGRXCQm8wLcpzN-uqZVDCuEyfwlIL74tWEwrNljqIYwHpr39rJQCwhzyVvZUYbpQufMQfP](https://github.com/user-attachments/assets/ea8c4221-b628-4bfc-a695-4f2d5a5d442d)
 
 
 <details>
@@ -81,25 +81,40 @@ CEM -> RM: HandshakeResponse
 
 note over CEM, RM #lightblue: Initialized
 
+|||
+
+group Send RM configuration for this inverter and \nthe control type that this RM supports
 RM -> CEM: ResourceManagerDetails
-CEM -> RM: SelectControlType(POWER_ENVELOPE_BASED_CONTROL)
+CEM -> RM: SelectControlType
+note right: The CEM will select the \nPEBC control type for this RM
+end group
+
 
 note over CEM, RM #lightgreen: ControlType PEBC activated 
+
 |||
+
 group #fff0b7 Send power or energy constraints of this PV Installation 
 RM -> CEM: PEBC.EnergyConstraint
 RM -> CEM: PEBC.PowerConstraint
+note right: The RM informs the CEM of the\n maximum power output of the PV inverter
 end
+
 |||
+
 loop in no particular order
 
 RM -> CEM: PowerMeasurement
 RM --> CEM: PowerForecast [Optional]
 
 CEM -> RM: PEBC.Instruction
+note right: Here the CEM will ask the RM to curtail its production
 RM -> CEM: InstructionStatusUpdate
+note right: The RM will confirm (or not) this curtailment
 end loop
+
 |||
+
 RM -> CEM: SessionRequest
 
 note over CEM, RM: WebSocket disconnected
