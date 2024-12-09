@@ -36,7 +36,7 @@
 * [DDBC](DDBC_messages)
 
 # Example messages
-* [PV system](Example_PV)
+* [PV system](S2-example-for-PV)
 * [Heat pump](Example_HP)
 * [EV charging](Example_EV)
 * [Washing machine](Example_washing_machine)
