@@ -19,7 +19,12 @@ S2 supports five different control types for flexibility (and one for no control
 |--------------------|:--------------:|---------|
 | No control possible |  NOT_CONTROLABLE  | As there is no way to control this PV installation, the `NOT_CONTROLABLE` ControlType should be selected. Although nothing can be controlled, devices can still send `PowerMeasurement`s and `PowerForecast`s |
 | Set maximum output power | POWER_ENVELOPE_BASED_CONTROL (PEBC) | Based on the constraints of the PV installation (e.g. the minimum and maximum power output of the inverter), the CEM can provide the Resource Manager of the PV installation a PowerEnvelope that describes the minimum (usually 0) and maximum (e.g. -2kW, negative for production) that the inverter of the PV installation should produce  |
-| Turn on or off | Operation Mode Based Control | Operation mode based control allows to model the PV Inverter as a state machine |
+
+The table shows two ways to interact with a PV installation: just using the power measurements such that the CEM can optimize based on the production of the PV installation and using Power Envelope Based Control, which allows the CEM to instruct the PV installation to curtail.
+
+We could also model the PV installation as a state machine using Operation Mode Based Control (OMBC). Different states (operation modes in S2 language) could be modeled that describe at which maximum power output the PV installation should adhere to, but this approach is more work to configure than PEBC, and does not increase the amount of flexiblity a PV installation has.
+
+The Power Envelope Based Control is used for devices that can be influenced to use or produce a minimum and/or maximum amount of power over time. So the CEM cannot control the amount of power produced or consumed by the device directly, but it can dictate power limits, which can change over time. The Resource Manager informs the CEM with which power limits it can work using the `PEBC.PowerConstraints` message. Optionally, the Resource Manager can also instruct the CEM how much energy it needs to consume or produce in a certain timespan (by sending a `PEBC.EnergyConstraints` message), which the CEM shall take into consideration while setting power limits.
 
 ## Example of controlling an PV inverter using Power Envelope Based control (PEBC)
 This example describes how a PV interter can expose its curtailment capabilities to the CEM and let the CEM control this inverter by sending it messages that will ask it to curtail itself.
@@ -31,7 +36,7 @@ First an overview of the messages is presented graphically, next sections will d
 ### Communication between the PV installation and the Resource Manager (RM)
 For the RM to work correctly, some information is required to fill in the messages between the RM and the CEM.
 
-The diagram below depicts this process.
+The diagram below depicts this process and the data that is needed.
 
 ![POxFIWD138VlynIX5nLg7w285CH33mLPmPENT3QjWPbacScqrQStMojqzPO_l-zBLjMmMCif65iYM0iRO-8lWgWvD-68nYgm9JiI2TW7GRS1bFvSlhm1YpjIEiV2pU0wZZoW63mzRy9rtqtRcSDhEL0nAZF0wh8GH8r0VUZfkK-MqvT4A4x-kVnofGh1Pm_tZoFyIq2hB7lWImI6e](https://github.com/user-attachments/assets/b4b27f0b-8419-4e08-9c76-2ab14410e13f)
 
@@ -57,6 +62,8 @@ end loop
 @enduml
 ```
 </details>
+
+As shown, the RM needs to know what the maximum output power of the inverter is and how it can get measurements that can be send to the CEM.
 
 ### Communication between de RM of the PV installation and a CEM
 
