@@ -206,8 +206,15 @@ The CEM informs the RM that it wants to use FRBC ControlType (the RM defined in 
 }
 ```
 
+### Configuration of the power and/or energy constraints of the PV installation
 
-### RM -> CEM: PowerMeasurement
+#### RM -> CEM: PEBC.EnergyConstraint
+
+#### RM -> CEM: PEBC.PowerConstraint
+
+### Normal operation: Exchange of measurements, forecasts and curtailment instructions
+
+#### RM -> CEM: PowerMeasurement
 TODO
 ```json
 {
@@ -222,5 +229,27 @@ TODO
   ]
 }
 ```
+
+#### RM -> CEM: PowerForecast
+
+
+#### CEM -> RM: PEBC.Instruction
+
+#### RM -> CEM: InstructionStatusUpdate
+
+### RM -> CEM: SessionRequest
+TODO
+```json
+{
+  "message_type": "SessionRequest",
+  "message_id": "xxx",
+  "request": "TERMINATE",
+  "diagnostic_label": "PV Inverter resource manager shutdown"
+}
+```
+
+
+
+
 
 
