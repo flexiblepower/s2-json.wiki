@@ -174,7 +174,7 @@ The RM informs the CEM about several static properties of the RM/PV installation
   "message_type": "ResourceManagerDetails",
   "message_id": "xxx",
   "resource_id": "acme_pv_installation",
-  "name": Solar panels on roof",
+  "name": "Solar panels on roof",
   "roles": [
     {
       "role": "ENERGY_PRODUCER",
