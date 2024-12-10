@@ -13,8 +13,6 @@ Usually a PV installation is not flexible at all, as it only produces electricit
 S2 supports five different control types for flexibility (and one for no control possibility), each supporting a different way of modelling flexibility of a device. For PV installations the choice is somehow simple, as the capabilities of these installations are limited:
 
 
-
-
 | Control&nbsp;capability&nbsp;of&nbsp;PV&nbsp;installation | Control type | Remark |
 |--------------------|:--------------:|---------|
 | No control possible |  NOT_CONTROLABLE  | As there is no way to control this PV installation, the `NOT_CONTROLABLE` ControlType should be selected. Although nothing can be controlled, devices can still send `PowerMeasurement`s and `PowerForecast`s |
@@ -22,9 +20,9 @@ S2 supports five different control types for flexibility (and one for no control
 
 The table shows two ways to interact with a PV installation: just using the power measurements such that the CEM can optimize based on the production of the PV installation and using Power Envelope Based Control, which allows the CEM to instruct the PV installation to curtail.
 
-We could also model the PV installation as a state machine using Operation Mode Based Control (OMBC). Different states (operation modes in S2 language) could be modeled that describe at which maximum power output the PV installation should adhere to, but this approach is more work to configure than PEBC, and does not increase the amount of flexiblity a PV installation has.
+We could also model the PV installation as a state machine using Operation Mode Based Control (OMBC). Different states (operation modes in S2 language) could be modeled that describe at which maximum power output the PV installation should adhere to, but this approach is more work to configure than PEBC, and does not increase the amount of flexiblity that a CEM can utilize.
 
-The Power Envelope Based Control is used for devices that can be influenced to use or produce a minimum and/or maximum amount of power over time. So the CEM cannot control the amount of power produced or consumed by the device directly, but it can dictate power limits, which can change over time. The Resource Manager informs the CEM with which power limits it can work using the `PEBC.PowerConstraints` message. Optionally, the Resource Manager can also instruct the CEM how much energy it needs to consume or produce in a certain timespan (by sending a `PEBC.EnergyConstraints` message), which the CEM shall take into consideration while setting power limits.
+The Power Envelope Based Control control type is used for devices that can be influenced to use or produce a minimum and/or maximum amount of power over time. This means that the CEM cannot control the amount of power produced or consumed by the device directly, but it can dictate power limits, which can change over time. The Resource Manager informs the CEM with which power limits it can work using the `PEBC.PowerConstraints` message. Optionally, the Resource Manager can also instruct the CEM how much energy it needs to consume or produce in a certain timespan (by sending a `PEBC.EnergyConstraints` message), which the CEM shall take into consideration while setting power limits.
 
 ## Example of controlling an PV inverter using Power Envelope Based control (PEBC)
 This example describes how a PV interter can expose its curtailment capabilities to the CEM and let the CEM control this inverter by sending it messages that will ask it to curtail itself.
@@ -67,7 +65,12 @@ As shown, the RM needs to know what the maximum output power of the inverter is 
 
 ### Communication between de RM of the PV installation and a CEM
 
-[intro]
+In the picture below the S2 message exchange is depicted as a sequence diagram. It can be split up in five parts:
+1. Setup of the connection between the CEM and the RM
+2. Exchange the Resource Manager configuration and selection of Control type
+3. Configuration of the power and/or energy constraints of the PV installation
+4. Normal operation: Exchange of measurements and curtailment instructions
+5. Disconnect the communication between the CEM and the RM.
 
 ![XLDDRnCn4BtlhnYf5v00SKFA0LM4e7A8Y9821yfXiZkxiUArZJrkMfGVpqmS8gS4zHJ5y_m-dcUl4sFaFDg63Lk2sGEEGNvRFuxPcHRPU0ThuXsHW-bi3kWwMCx1zu2m-0QVdJ1OUy0rGRXCQm8wLcpzN-uqZVDCuEyfwlIL74tWEwrNljqIYwHpr39rJQCwhzyVvZUYbpQufMQfP](https://github.com/user-attachments/assets/ea8c4221-b628-4bfc-a695-4f2d5a5d442d)
 
@@ -130,6 +133,7 @@ note over CEM, RM: WebSocket disconnected
 @enduml
 ```
 </details>
+
 
 
 
