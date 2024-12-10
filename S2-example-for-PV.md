@@ -134,6 +134,93 @@ note over CEM, RM: WebSocket disconnected
 ```
 </details>
 
+The following messages are exchanged:
 
+### RM -> CEM: Handshake
+The RM informs the CEM that it is a RM and which versions of s2-ws-json it supports.
+```json
+{
+  "message_type": "Handshake",
+  "message_id": "xxx",
+  "role": "RM",
+  "supported_protocol_versions": [
+    "0.0.2-beta"
+  ]
+}
+```
+
+### CEM -> RM: HandshakeResponse
+The CEM informs the RM which version of s2-ws-json it has selected for this session.
+```json
+{
+  "message_type": "HandshakeResponse",
+  "message_id": "xxx",
+  "selected_protocol_version": "0.0.2-beta"
+}
+```
+
+### RM -> CEM: ResourceManagerDetails
+The RM informs the CEM about several static properties of the RM/PV installation:
+* The resource_id is a unique string in the context of the CEM.
+* The name is a default name or user defined name (when possible) for UI purposes.
+* In this context the PV installation is an electricity producer and not a consumer or storage. S2 is concerned with what is exchanged with _the grid_, and in this case the PV installation participates in an electricity grid that needs to be managed by the CEM.
+* The instruction processing delay indicates that the PV installation will on average respond in 5000 milliseconds to an instruction from the CEM.
+* This PV installation does not define any costs related parameters, so no currency needs to be provided.
+* This RM only implements the Power Envelope Based Control (PEBC) Control Type.
+* This RM also provides power forecasts (e.g. by using an external forecast service connected to this RM).
+* This PV installation is a single phase electric device (when there is only one phase the phase L1 must be used), so it will only provide measurements for the single phase. For three phase inverters, all phases should be listed here (and for each phase measurements should be provided)
+```json
+{
+  "message_type": "ResourceManagerDetails",
+  "message_id": "xxx",
+  "resource_id": "acme_pv_installation",
+  "name": Solar panels on roof",
+  "roles": [
+    {
+      "role": "ENERGY_PRODUCER",
+      "commodity": "ELECTRICITY"
+    }
+  ],
+  "manufacturer": "ACME",
+  "model": "InverterType2024",
+  "serial_number": "123",
+  "firmware_version": "v1.0",
+  "instruction_processing_delay": 5000,
+  "available_control_types": [
+    "POWER_ENVELOPE_BASED_CONTROL"
+  ],
+  "provides_forecast": true,
+  "provides_power_measurement_types": [
+    "ELECTRIC.POWER.L1"
+  ]
+}
+```
+
+### CEM -> RM: SelectControlType
+The CEM informs the RM that it wants to use FRBC ControlType (the RM defined in the ResourceManagerDetails that this is the only supported ControlType).
+```json
+{
+  "message_type": "SelectControlType",
+  "message_id": "xxx",
+  "control_type": "POWER_ENVELOPE_BASED_CONTROL"
+}
+```
+
+
+### RM -> CEM: PowerMeasurement
+TODO
+```json
+{
+  "message_type": "PowerMeasurement",
+  "message_id": "string",
+  "measurement_timestamp": "2019-08-24T14:15:22Z",
+  "values": [
+    {
+      "commodity_quantity": "ELECTRIC.POWER.L1",
+      "value": 0
+    }
+  ]
+}
+```
 
 
