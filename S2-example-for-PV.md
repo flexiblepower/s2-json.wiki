@@ -211,7 +211,20 @@ The CEM informs the RM that it wants to use PEBC ControlType (the RM defined in 
 
 
 
-#### RM -> CEM: PEBC.PowerConstraint
+#### RM -> CEM: PEBC.PowerConstraints
+Using the `PEBC.PowerConstraints` message, a RM can specify the constraints in which the CEM can operate. For curtailing a PV installation, it is important for the CEM to know in what range it can control the power output. The message contains a few relevant properties (see below for the example):
+1. `valid_from` and `valid_until` specify for which period this constraint is valid. In the example it is defined as 24 hours.
+2. `consequence_type` defines what happens if the constraint is applied. For PV installations it means that if the installation is curtailed, the amount of electricity that is curtailed is vanished (denoted by the the enum literal `VANISHED`), e.g. it will be lost and never reappear. For other devices (e.g. for an EV or other devices that can shift their consumption in time) the consequence could be `DEFER` to denote that the load is postponed (e.g. the lost energy is caught up later in time e.g. by longer charging or compensated by faster charging later on).
+3. A list of `allowed_limit_ranges` of type `PEBC.AllowedLimitRange`. These are the actual envelopes that need to be defined.
+  For each Allowed limit range one needs to specify:
+  a. the `commodity_quantity` (for our example this is "ELECTRIC.POWER.L1" (Eletriticy phase 1))
+  b. `limit_type` defining if it is an U
+
+In the example below, a 4 kWp PV installation is configured.
+
+> **_NOTE:_** In, S2 production is denoted with a negative number, as opposed to consumption which is positive. So for a 4 kWp PV installation, one should use -4000 W as constraint value.
+
+
 
 ```json
 {
@@ -227,7 +240,7 @@ The CEM informs the RM that it wants to use PEBC ControlType (the RM defined in 
       "limit_type": "UPPER_LIMIT",
       "range_boundary": {
         "start_of_range": 0,
-        "end_of_range": 4000
+        "end_of_range": -4000
       },
       "abnormal_condition_only": false
     },
