@@ -265,7 +265,16 @@ In the example below, a 4 kWp PV installation is configured.
 #### RM -> CEM: PEBC.EnergyConstraint
 
 ```json
-
+{
+  "message_type": "PEBC.EnergyConstraint",
+  "message_id": "xxx",
+  "id": "energyconstraint1",
+  "valid_from": "2019-08-24T14:15:22Z",
+  "valid_until": "2019-08-25T14:15:22Z",
+  "upper_average_power": 0,
+  "lower_average_power": 0,
+  "commodity_quantity": "ELECTRIC.POWER.L1"
+}
 ```
 
 ### Normal operation: Exchange of measurements, forecasts and curtailment instructions
