@@ -227,7 +227,7 @@ Using the `PEBC.PowerConstraints` message, a RM can specify the constraints in w
 
 In the example below, a 4 kWp PV installation is configured.
 
-> **_NOTE:_** In, S2 production is denoted with a negative number, as opposed to consumption which is positive. So for a 4 kWp PV installation, one should use -4000 W as constraint value.
+> **_NOTE:_** In S2, **production** is denoted with a negative number, as opposed to **consumption** which is positive. So for a 4 kWp PV installation, one should use -4000 W as constraint value.
 
 
 
