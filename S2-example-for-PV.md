@@ -208,9 +208,46 @@ The CEM informs the RM that it wants to use FRBC ControlType (the RM defined in 
 
 ### Configuration of the power and/or energy constraints of the PV installation
 
-#### RM -> CEM: PEBC.EnergyConstraint
+
 
 #### RM -> CEM: PEBC.PowerConstraint
+
+```json
+{
+  "message_type": "PEBC.PowerConstraints",
+  "message_id": "xxx",
+  "id": "constraint1",
+  "valid_from": "2024-08-24T14:15:22Z",
+  "valid_until": "2024-08-25T14:15:22Z",
+  "consequence_type": "VANISH",
+  "allowed_limit_ranges": [
+    {
+      "commodity_quantity": "ELECTRIC.POWER.L1",
+      "limit_type": "UPPER_LIMIT",
+      "range_boundary": {
+        "start_of_range": 0,
+        "end_of_range": 4000
+      },
+      "abnormal_condition_only": false
+    },
+    {
+      "commodity_quantity": "ELECTRIC.POWER.L1",
+      "limit_type": "LOWER_LIMIT",
+      "range_boundary": {
+        "start_of_range": 0,
+        "end_of_range": 0
+      },
+      "abnormal_condition_only": false
+    }
+  ]
+}
+```
+
+#### RM -> CEM: PEBC.EnergyConstraint
+
+```json
+
+```
 
 ### Normal operation: Exchange of measurements, forecasts and curtailment instructions
 
