@@ -197,7 +197,8 @@ The RM informs the CEM about several static properties of the RM/PV installation
 ```
 
 ### CEM -> RM: SelectControlType
-The CEM informs the RM that it wants to use FRBC ControlType (the RM defined in the ResourceManagerDetails that this is the only supported ControlType).
+The CEM informs the RM that it wants to use PEBC ControlType (the RM defined in the ResourceManagerDetails that this is the only supported ControlType).
+
 ```json
 {
   "message_type": "SelectControlType",
