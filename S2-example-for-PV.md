@@ -221,9 +221,9 @@ Using the `PEBC.PowerConstraints` message, a RM can specify the constraints in w
 3. A list of `allowed_limit_ranges` of type `PEBC.AllowedLimitRange`. These are the actual envelopes that need to be defined.
    For each Allowed limit range one needs to specify:
 
-   a. the `commodity_quantity` (for our example this is "ELECTRIC.POWER.L1" (Eletriticy phase 1))
+   a. the `commodity_quantity` (for our example this is "ELECTRIC.POWER.L1" (Electricity phase 1))
 
-   b. `limit_type` defining if it is an UPPER or LOWER limit
+   b. `limit_type` defining if it is an `UPPER_LIMIT` or `LOWER_LIMIT`
 
 In the example below, a 4 kWp PV installation is configured.
 
