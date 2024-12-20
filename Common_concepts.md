@@ -41,7 +41,9 @@ TODO
 TODO
 
 # Power
-Whenever S2 tasks about power, it is referring to the power the Resource (or Device) exchanges with the power grid. S2 is not concerned with device internal power values, such as the power consumption of a single component of the device such as a compressor, or the DC power of a PV system (since typically AC power is exchanged with the power grid). 
+Whenever S2 tasks about power, it is referring to the power the Resource (or Device) exchanges with the power grid. S2 is not concerned with device internal power values, such as the power consumption of a single component of the device such as a compressor, or the DC power of a PV system (since typically AC power is exchanged with the power grid).
+
+Within S2, the rule is that when energy is being consumed by the Resource, a positive value is used. When energy is produced, a negative value is used.
 
 # Resource
 
