@@ -168,7 +168,8 @@ The RM informs the CEM about several static properties of the RM/PV installation
 * This PV installation does not define any costs related parameters, so no currency needs to be provided.
 * This RM only implements the Power Envelope Based Control (PEBC) Control Type.
 * This RM also provides power forecasts (e.g. by using an external forecast service connected to this RM).
-* This PV installation is a single phase electric device (when there is only one phase the phase L1 must be used), so it will only provide measurements for the single phase. For three phase inverters, all phases should be listed here (and for each phase measurements should be provided)
+* This PV installation is a single phase electric device (when there is only one phase the phase L1 must be used), so it will only provide measurements for the single phase. For three phase inverters, all phases should be listed here (and for each phase measurements should be provided), or in the case the three-phase power is symmetric and therefore equally shared over all phases, `ELECTRIC.POWER.3_PHASE_SYMMETRIC` could be used here.
+
 ```json
 {
   "message_type": "ResourceManagerDetails",
@@ -214,22 +215,32 @@ The CEM informs the RM that it wants to use PEBC ControlType (the RM defined in 
 #### RM -> CEM: PEBC.PowerConstraints
 Using the `PEBC.PowerConstraints` message, a RM can specify the constraints in which the CEM can operate. For curtailing a PV installation, it is important for the CEM to know in what range it can control the power output. The message contains a few relevant properties (see below for the example):
 
-1. `valid_from` and `valid_until` specify for which period this constraint is valid. In the example it is defined as 24 hours.
+1. `valid_from` and `valid_until` specify for which period this constraint is valid. In the example it is defined as 24 hours. If `valid_until` is not present, there is no determined end time of this `PEBC.PowerConstraints`.
 
 2. `consequence_type` defines what happens if the constraint is applied. For PV installations it means that if the installation is curtailed, the amount of electricity that is curtailed is vanished (denoted by the the enum literal `VANISHED`), e.g. it will be lost and never reappear. For other devices (e.g. for an EV or other devices that can shift their consumption in time) the consequence could be `DEFER` to denote that the load is postponed (e.g. the lost energy is caught up later in time e.g. by longer charging or compensated by faster charging later on).
 
-3. A list of `allowed_limit_ranges` of type `PEBC.AllowedLimitRange`. These are the actual envelopes that need to be defined.
-   For each Allowed limit range one needs to specify:
+3. A list of `allowed_limit_ranges` of type `PEBC.AllowedLimitRange`. These are the actual constraints that can be defined.
+   There shall be at least one PEBC.AllowedLimitRange for the UPPER_LIMIT and at least one AllowedLimitRange for the LOWER_LIMIT. For each Allowed
+   limit range one needs to specify:
 
    a. the `commodity_quantity` (for our example this is "ELECTRIC.POWER.L1" (Electricity phase 1))
 
    b. `limit_type` defining if it is an `UPPER_LIMIT` or `LOWER_LIMIT`
 
-In the example below, a 4 kWp PV installation is configured.
+   c. `range_boundary` specifying the specific constraint.
+
+   d. `abnormal_condition_only` indicates if this is an instruction during an abnormal condition, see also §7.3 of the S2 standard for more 
+      information. In general setting this to `true` will tell the CEM that this constraint is linked to a situation where user comfort may 
+      be sacrificed, and might be subject to (local) laws and regulations. Usually abnormal conditions should be avoided and is a last resort to 
+      e.g. avoid a blackout.
+
+In the figure this is visualized for the PV installation for a 4 kWp pv installation. The Json example below shows how to do this in code.
 
 > **_NOTE:_** In S2, **production** is denoted with a negative number, as opposed to **consumption** which is positive. So for a 4 kWp PV installation, one should use -4000 W as constraint value.
 
+![image](https://github.com/user-attachments/assets/b5f88769-5281-4d94-a787-710c04d5ffc8)
 
+This can be expressed in Json as follows:
 
 ```json
 {
@@ -242,7 +253,7 @@ In the example below, a 4 kWp PV installation is configured.
   "allowed_limit_ranges": [
     {
       "commodity_quantity": "ELECTRIC.POWER.L1",
-      "limit_type": "UPPER_LIMIT",
+      "limit_type": "LOWER_LIMIT",
       "range_boundary": {
         "start_of_range": 0,
         "end_of_range": -4000
@@ -251,7 +262,7 @@ In the example below, a 4 kWp PV installation is configured.
     },
     {
       "commodity_quantity": "ELECTRIC.POWER.L1",
-      "limit_type": "LOWER_LIMIT",
+      "limit_type": "UPPER_LIMIT",
       "range_boundary": {
         "start_of_range": 0,
         "end_of_range": 0
