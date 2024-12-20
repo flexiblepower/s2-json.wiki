@@ -398,7 +398,7 @@ The RM confirms the above message with an InstructionStatusUpdate message:
   "message_type": "InstructionStatusUpdate",
   "message_id": "xxx",
   "instruction_id": "envelope1",
-  "status_type": "ACCEPTED",
+  "status_type": "SUCCEEDED",
   "timestamp": "2024-08-24T14:45:00Z"
 }
 ```
