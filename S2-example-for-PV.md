@@ -248,7 +248,7 @@ This can be expressed in Json as follows:
 {
   "message_type": "PEBC.PowerConstraints",
   "message_id": "xxx",
-  "id": "constraint1",
+  "id": "powerConstraint1",
   "valid_from": "2024-08-24T14:15:22Z",
   "valid_until": "2024-08-25T14:15:22Z",
   "consequence_type": "VANISH",
@@ -348,14 +348,78 @@ A PowerForcast can also incorporate uncertainty of the forecast in the values.
 }
 ```
 
-This Json message shows a forecast for 60 minutes (3_600_000 milliseconds), starting from 2024-08-24 14:00:00 (UTC). `value_expected` is required to be specified, in this case -3450.1 kW (for production). The other values show the statistical distribution of the expected production.
+This Json message shows a forecast for 60 minutes (3_600_000 milliseconds), starting from 2024-08-24 14:00:00 (UTC). `value_expected` is required to be specified, in this case -3450.1 kW (for production). The other values show the statistical distribution of the expected production, and are optional.
 
 #### CEM -> RM: PEBC.Instruction
+This message is the actual curtailment message from the CEM to the RM. The message contains a few relevant properties:
+
+1. `execution_time` defines at what starting time this instruction is valid.
+
+2. `abnormal_condition` indicates if this is an abnormal condition that is requested and might impact the user's comfort. See above and §7.3 of the standard for more information.
+
+3. `power_constraints_id` refers to a communicated power constraint from the RM that is selected as curtailment option.
+
+4. `power_envelopes` is a list of constraints or power envelopes (as there are multiple elements inside one power envelope) to be applied to the PV installation starting from `execution_time`. Every PowerEnvelope contains an `id`, `commodity_quantity` (in our case Phase 1) and a list of `PowerEnvelopeElements` in field `power_envelope_elements`.
+
+5. Each power envelope element specifies a `duration` in milliseconds and a selected `lower_limit` and `upper_limit` from the earlier send PEBC.PowerConstraint message referenced by `power_constraints_id`. 
+
+For our example we only specify one PEBC.PowerEnvelopeElement where -2000 W is selected as curtailment for the `lower_limit` and 0 W for the `upper_limit` for a duration of 1 hour.
+
+```json
+{
+  "message_type": "PEBC.Instruction",
+  "message_id": "xxx",
+  "id": "envelope1",
+  "execution_time": "2024-08-24T15:00:00Z",
+  "abnormal_condition": false,
+  "power_constraints_id": "powerConstraint1",
+  "power_envelopes": [
+    {
+      "id": "pe_xxx",
+      "commodity_quantity": "ELECTRIC.POWER.L1",
+      "power_envelope_elements": [
+        {
+          "duration": 3600000,
+          "upper_limit": 0,
+          "lower_limit": -2000.0
+        }
+      ]
+    }
+  ]
+}
+```
+
 
 #### RM -> CEM: InstructionStatusUpdate
+The RM confirms the above message with an InstructionStatusUpdate message:
+
+```json
+{
+  "message_type": "InstructionStatusUpdate",
+  "message_id": "xxx",
+  "instruction_id": "envelope1",
+  "status_type": "ACCEPTED",
+  "timestamp": "2024-08-24T14:45:00Z"
+}
+```
+
+This message confirms the instruction with id `envelope1` (see above) with a certain status. In this case the instruction is `SUCCEEDED`, indicating that the instruction is accepted and successfully processed.
+
+The following options for `status_type` are possible:
+
+- NEW: Instruction was newly created 
+- ACCEPTED: Instruction has been accepted 
+- REJECTED: Instruction was rejected 
+- REVOKED: Instruction was revoked 
+- STARTED: Instruction was executed 
+- SUCCEEDED: Instruction finished successfully 
+- ABORTED: Instruction was aborted.
+
+These messages give the CEM information on the instructions it sends.
 
 ### RM -> CEM: SessionRequest
-TODO
+With the SessionRequest message the RM can indicate a graceful disconnect or a request to reconnect. After a reconnect, the session should be setup from scratch.
+
 ```json
 {
   "message_type": "SessionRequest",
