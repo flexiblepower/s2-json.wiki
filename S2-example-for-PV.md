@@ -240,6 +240,8 @@ In the figure this is visualized for the PV installation for a 4 kWp pv installa
 
 ![image](https://github.com/user-attachments/assets/b5f88769-5281-4d94-a787-710c04d5ffc8)
 
+The `UPPER_LIMIT` is defined from 0 to 0, indicating that the maximum consumption of this device is 0, and the `LOWER_LIMIT` is defined from 0 to -4000W indicating that the CEM can freely curtail between 0 and 4 kW. If for example the inverter could not curtail between 0 and 1 kW, the range would be from -1000 to -4000W.
+
 This can be expressed in Json as follows:
 
 ```json
@@ -274,40 +276,79 @@ This can be expressed in Json as follows:
 ```
 
 #### RM -> CEM: PEBC.EnergyConstraint
+While PEBC.PowerConstraints are always needed to be defined in Power Envelope Based Control, PEBC.EnergyConstraints are optional. With EnergyConstraints a RM can specify average power levels for a specific period of time. This is mainly useful for consumption such as EV charging, because it allows the RM to define how much energy should be transferred in a certain period, to make sure the EV is charged with a predefined SoC at a certain time, while the overall flexibility the EV provides to the CEM stays the same. 
+So for this PV Installation example EnergyConstraints are not applicable.
+
+<details>
+
+For the interested reader the Json message is shown below. Please refer to the EV example with PEBC for more details.
 
 ```json
 {
   "message_type": "PEBC.EnergyConstraint",
   "message_id": "xxx",
   "id": "energyconstraint1",
-  "valid_from": "2019-08-24T14:15:22Z",
-  "valid_until": "2019-08-25T14:15:22Z",
-  "upper_average_power": 0,
-  "lower_average_power": 0,
+  "valid_from": "2024-12-24T14:15:22Z",
+  "valid_until": "2024-12-25T14:15:22Z",
+  "upper_average_power": 3000,
+  "lower_average_power": 1000,
   "commodity_quantity": "ELECTRIC.POWER.L1"
 }
 ```
+</details>
 
 ### Normal operation: Exchange of measurements, forecasts and curtailment instructions
 
 #### RM -> CEM: PowerMeasurement
-TODO
+The RM sends power measurements to the CEM using the `PowerMeasurement` message.
+It can send multiple values with the same timestamp (e.g. for three phase measurements). For our example only one phase is used.
+
 ```json
 {
   "message_type": "PowerMeasurement",
-  "message_id": "string",
-  "measurement_timestamp": "2019-08-24T14:15:22Z",
+  "message_id": "xxx",
+  "measurement_timestamp": "2024-08-24T14:15:22Z",
   "values": [
     {
       "commodity_quantity": "ELECTRIC.POWER.L1",
-      "value": 0
+      "value": 3450.6
     }
   ]
 }
 ```
 
 #### RM -> CEM: PowerForecast
+It can be quite useful for a CEM to know in advance what the future energy usage of a device will be. This is
+true for both controllable and non-controllable devices such as our PV Installation. Such a forecast can be used by an energy
+management algorithm to establish the base load it will have to work with. The data for this power forecast could for example be retrieved from a weather service that can calculate this forecast based the location and orientation of the PV installation.
+A PowerForcast can also incorporate uncertainty of the forecast in the values.
 
+```json
+{
+  "message_type": "PowerForecast",
+  "message_id": "xxx",
+  "start_time": "2024-08-24T14:00:00Z",
+  "elements": [
+    {
+      "duration": 3600000,
+      "power_values": [
+        {
+          "value_upper_limit": -3500.0,
+          "value_upper_95PPR": -3460.0,
+          "value_upper_68PPR": -3455.0,
+          "value_expected": -3450.1,
+          "value_lower_68PPR": -3445.0,
+          "value_lower_95PPR": -3440.0,
+          "value_lower_limit": -3400.0,
+          "commodity_quantity": "ELECTRIC.POWER.L1"
+        }
+      ]
+    }
+  ]
+}
+```
+
+This Json message shows a forecast for 60 minutes (3_600_000 milliseconds), starting from 2024-08-24 14:00:00 (UTC). `value_expected` is required to be specified, in this case -3450.1 kW (for production). The other values show the statistical distribution of the expected production.
 
 #### CEM -> RM: PEBC.Instruction
 
