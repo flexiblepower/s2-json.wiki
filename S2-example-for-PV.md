@@ -2,7 +2,7 @@
 
 This page serves as a guide for implementing an S2 RM for a PV installation. It provides example S2 messages that help developers to understand how to interact with PV installations and what kind of flexibility they can offer.
 
-[ add architecture picture ]
+<!--  [ add architecture picture ] -->
 
 ## Flexibility of a PV installation
 A PV installation produces electricity by converting solar energy into electricity. This electricity can be used for several purposes, such as self-consumption or earning money by delivering electricity to the grid. 
