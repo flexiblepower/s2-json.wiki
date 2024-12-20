@@ -40,5 +40,10 @@ TODO
 # Power Profile
 TODO
 
+# Power
+Whenever S2 tasks about power, it is referring to the power the Resource (or Device) exchanges with the power grid. S2 is not concerned with device internal power values, such as the power consumption of a single component of the device such as a compressor, or the DC power of a PV system (since typically AC power is exchanged with the power grid). 
+
+# Resource
+
 # RM (Resource Manager)
 The RM is a logical component that uses S2 to communicate with a CEM. The RM represents a energy flexible device (or group of devices working together) towards the CEM. It communicates the energy flexibility to the CEM and receives instructions on how to activate it. For more information see [RM in the Architecture page](https://github.com/flexiblepower/s2-ws-json/wiki/Architecture#resource-manager-rm).
