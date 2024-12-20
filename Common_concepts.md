@@ -15,6 +15,8 @@ A Control Type is a way a RM can express its energy flexibility in S2. For more 
 # CommodityQuantity
 The CommodityQuantity is a data structure that combines the Commodity with a quantity and unit that is used to express power for that quantity. Additionally, for electricity it is also used to indicate phase information. A number combined with a CommodityQuantity tells you how much power a device consumes or produces.
 
+For details see the reference of the [CommodityQuantity enum type](https://github.com/flexiblepower/s2-ws-json/wiki/Common_messages#commodityquantity).
+
 # Costs (running costs and transition costs)
 When S2 talks about costs, this is never the costs of energy. Instead costs could indicate to the CEM if there are some cost associated with running in a certain mode or activating some flexibility. The logic of the CEM could take these costs into consideration. Examples could be exceptional wear and tear to the device or a contractual fee for activating flexibility.
 
