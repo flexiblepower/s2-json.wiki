@@ -22,6 +22,8 @@ When S2 talks about costs, this is never the costs of energy. Instead costs coul
 
 The cost of energy as defined by the Commodities is not communicated from the RM to the CEM, since the CEM is component that, if relevant, should be aware of the cost of energy; not the RM.
 
+Specifying costs is optional for a RM. But when it does, it needs to provide a currency in the [ResourceManagerDetails](https://github.com/flexiblepower/s2-ws-json/wiki/Common_messages#resourcemanagerdetails) message.
+
 # Device
 TODO
 
