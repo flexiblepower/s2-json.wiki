@@ -2,7 +2,7 @@
 
 This page serves as a guide for implementing an S2 RM for a PV installation. It provides example S2 messages that help developers to understand how to interact with PV installations and what kind of flexibility they can offer.
 
-[ add architecture picture ]
+<!--  [ add architecture picture ] -->
 
 ## Flexibility of a PV installation
 A PV installation produces electricity by converting solar energy into electricity. This electricity can be used for several purposes, such as self-consumption or earning money by delivering electricity to the grid. 
@@ -168,7 +168,8 @@ The RM informs the CEM about several static properties of the RM/PV installation
 * This PV installation does not define any costs related parameters, so no currency needs to be provided.
 * This RM only implements the Power Envelope Based Control (PEBC) Control Type.
 * This RM also provides power forecasts (e.g. by using an external forecast service connected to this RM).
-* This PV installation is a single phase electric device (when there is only one phase the phase L1 must be used), so it will only provide measurements for the single phase. For three phase inverters, all phases should be listed here (and for each phase measurements should be provided)
+* This PV installation is a single phase electric device (when there is only one phase the phase L1 must be used), so it will only provide measurements for the single phase. For three phase inverters, all phases should be listed here (and for each phase measurements should be provided), or in the case the three-phase power is symmetric and therefore equally shared over all phases, `ELECTRIC.POWER.3_PHASE_SYMMETRIC` could be used here.
+
 ```json
 {
   "message_type": "ResourceManagerDetails",
@@ -214,35 +215,47 @@ The CEM informs the RM that it wants to use PEBC ControlType (the RM defined in 
 #### RM -> CEM: PEBC.PowerConstraints
 Using the `PEBC.PowerConstraints` message, a RM can specify the constraints in which the CEM can operate. For curtailing a PV installation, it is important for the CEM to know in what range it can control the power output. The message contains a few relevant properties (see below for the example):
 
-1. `valid_from` and `valid_until` specify for which period this constraint is valid. In the example it is defined as 24 hours.
+1. `valid_from` and `valid_until` specify for which period this constraint is valid. In the example it is defined as 24 hours. If `valid_until` is not present, there is no determined end time of this `PEBC.PowerConstraints`.
 
 2. `consequence_type` defines what happens if the constraint is applied. For PV installations it means that if the installation is curtailed, the amount of electricity that is curtailed is vanished (denoted by the the enum literal `VANISHED`), e.g. it will be lost and never reappear. For other devices (e.g. for an EV or other devices that can shift their consumption in time) the consequence could be `DEFER` to denote that the load is postponed (e.g. the lost energy is caught up later in time e.g. by longer charging or compensated by faster charging later on).
 
-3. A list of `allowed_limit_ranges` of type `PEBC.AllowedLimitRange`. These are the actual envelopes that need to be defined.
-   For each Allowed limit range one needs to specify:
+3. A list of `allowed_limit_ranges` of type `PEBC.AllowedLimitRange`. These are the actual constraints that can be defined.
+   There shall be at least one PEBC.AllowedLimitRange for the UPPER_LIMIT and at least one AllowedLimitRange for the LOWER_LIMIT. For each Allowed
+   limit range one needs to specify:
 
    a. the `commodity_quantity` (for our example this is "ELECTRIC.POWER.L1" (Electricity phase 1))
 
    b. `limit_type` defining if it is an `UPPER_LIMIT` or `LOWER_LIMIT`
 
-In the example below, a 4 kWp PV installation is configured.
+   c. `range_boundary` specifying the specific constraint.
+
+   d. `abnormal_condition_only` indicates if this is an instruction during an abnormal condition, see also §7.3 of the S2 standard for more 
+      information. In general setting this to `true` will tell the CEM that this constraint is linked to a situation where user comfort may 
+      be sacrificed, and might be subject to (local) laws and regulations. Usually abnormal conditions should be avoided and is a last resort to 
+      e.g. avoid a blackout.
+
+In the figure this is visualized for the PV installation for a 4 kWp pv installation. The Json example below shows how to do this in code.
 
 > **_NOTE:_** In S2, **production** is denoted with a negative number, as opposed to **consumption** which is positive. So for a 4 kWp PV installation, one should use -4000 W as constraint value.
 
+![image](https://github.com/user-attachments/assets/b5f88769-5281-4d94-a787-710c04d5ffc8)
 
+The `UPPER_LIMIT` is defined from 0 to 0, indicating that the maximum consumption of this device is 0, and the `LOWER_LIMIT` is defined from 0 to -4000W indicating that the CEM can freely curtail between 0 and 4 kW. If for example the inverter could not curtail between 0 and 1 kW, the range would be from -1000 to -4000W.
+
+This can be expressed in Json as follows:
 
 ```json
 {
   "message_type": "PEBC.PowerConstraints",
   "message_id": "xxx",
-  "id": "constraint1",
+  "id": "powerConstraint1",
   "valid_from": "2024-08-24T14:15:22Z",
   "valid_until": "2024-08-25T14:15:22Z",
   "consequence_type": "VANISH",
   "allowed_limit_ranges": [
     {
       "commodity_quantity": "ELECTRIC.POWER.L1",
-      "limit_type": "UPPER_LIMIT",
+      "limit_type": "LOWER_LIMIT",
       "range_boundary": {
         "start_of_range": 0,
         "end_of_range": -4000
@@ -251,7 +264,7 @@ In the example below, a 4 kWp PV installation is configured.
     },
     {
       "commodity_quantity": "ELECTRIC.POWER.L1",
-      "limit_type": "LOWER_LIMIT",
+      "limit_type": "UPPER_LIMIT",
       "range_boundary": {
         "start_of_range": 0,
         "end_of_range": 0
@@ -263,47 +276,150 @@ In the example below, a 4 kWp PV installation is configured.
 ```
 
 #### RM -> CEM: PEBC.EnergyConstraint
+While PEBC.PowerConstraints are always needed to be defined in Power Envelope Based Control, PEBC.EnergyConstraints are optional. With EnergyConstraints a RM can specify average power levels for a specific period of time. This is mainly useful for consumption such as EV charging, because it allows the RM to define how much energy should be transferred in a certain period, to make sure the EV is charged with a predefined SoC at a certain time, while the overall flexibility the EV provides to the CEM stays the same. 
+So for this PV Installation example EnergyConstraints are not applicable.
+
+<details>
+
+For the interested reader the Json message is shown below. Please refer to the EV example with PEBC for more details.
 
 ```json
 {
   "message_type": "PEBC.EnergyConstraint",
   "message_id": "xxx",
   "id": "energyconstraint1",
-  "valid_from": "2019-08-24T14:15:22Z",
-  "valid_until": "2019-08-25T14:15:22Z",
-  "upper_average_power": 0,
-  "lower_average_power": 0,
+  "valid_from": "2024-12-24T14:15:22Z",
+  "valid_until": "2024-12-25T14:15:22Z",
+  "upper_average_power": 3000,
+  "lower_average_power": 1000,
   "commodity_quantity": "ELECTRIC.POWER.L1"
 }
 ```
+</details>
 
 ### Normal operation: Exchange of measurements, forecasts and curtailment instructions
 
 #### RM -> CEM: PowerMeasurement
-TODO
+The RM sends power measurements to the CEM using the `PowerMeasurement` message.
+It can send multiple values with the same timestamp (e.g. for three phase measurements). For our example only one phase is used.
+
 ```json
 {
   "message_type": "PowerMeasurement",
-  "message_id": "string",
-  "measurement_timestamp": "2019-08-24T14:15:22Z",
+  "message_id": "xxx",
+  "measurement_timestamp": "2024-08-24T14:15:22Z",
   "values": [
     {
       "commodity_quantity": "ELECTRIC.POWER.L1",
-      "value": 0
+      "value": 3450.6
     }
   ]
 }
 ```
 
 #### RM -> CEM: PowerForecast
+It can be quite useful for a CEM to know in advance what the future energy usage of a device will be. This is
+true for both controllable and non-controllable devices such as our PV Installation. Such a forecast can be used by an energy
+management algorithm to establish the base load it will have to work with. The data for this power forecast could for example be retrieved from a weather service that can calculate this forecast based the location and orientation of the PV installation.
+A PowerForcast can also incorporate uncertainty of the forecast in the values.
 
+```json
+{
+  "message_type": "PowerForecast",
+  "message_id": "xxx",
+  "start_time": "2024-08-24T14:00:00Z",
+  "elements": [
+    {
+      "duration": 3600000,
+      "power_values": [
+        {
+          "value_upper_limit": -3500.0,
+          "value_upper_95PPR": -3460.0,
+          "value_upper_68PPR": -3455.0,
+          "value_expected": -3450.1,
+          "value_lower_68PPR": -3445.0,
+          "value_lower_95PPR": -3440.0,
+          "value_lower_limit": -3400.0,
+          "commodity_quantity": "ELECTRIC.POWER.L1"
+        }
+      ]
+    }
+  ]
+}
+```
+
+This Json message shows a forecast for 60 minutes (3_600_000 milliseconds), starting from 2024-08-24 14:00:00 (UTC). `value_expected` is required to be specified, in this case -3450.1 kW (for production). The other values show the statistical distribution of the expected production, and are optional.
 
 #### CEM -> RM: PEBC.Instruction
+This message is the actual curtailment message from the CEM to the RM. The message contains a few relevant properties:
+
+1. `execution_time` defines at what starting time this instruction is valid.
+
+2. `abnormal_condition` indicates if this is an abnormal condition that is requested and might impact the user's comfort. See above and §7.3 of the standard for more information.
+
+3. `power_constraints_id` refers to a communicated power constraint from the RM that is selected as curtailment option.
+
+4. `power_envelopes` is a list of constraints or power envelopes (as there are multiple elements inside one power envelope) to be applied to the PV installation starting from `execution_time`. Every PowerEnvelope contains an `id`, `commodity_quantity` (in our case Phase 1) and a list of `PowerEnvelopeElements` in field `power_envelope_elements`.
+
+5. Each power envelope element specifies a `duration` in milliseconds and a selected `lower_limit` and `upper_limit` from the earlier send PEBC.PowerConstraint message referenced by `power_constraints_id`. 
+
+For our example we only specify one PEBC.PowerEnvelopeElement where -2000 W is selected as curtailment for the `lower_limit` and 0 W for the `upper_limit` for a duration of 1 hour.
+
+```json
+{
+  "message_type": "PEBC.Instruction",
+  "message_id": "xxx",
+  "id": "envelope1",
+  "execution_time": "2024-08-24T15:00:00Z",
+  "abnormal_condition": false,
+  "power_constraints_id": "powerConstraint1",
+  "power_envelopes": [
+    {
+      "id": "pe_xxx",
+      "commodity_quantity": "ELECTRIC.POWER.L1",
+      "power_envelope_elements": [
+        {
+          "duration": 3600000,
+          "upper_limit": 0,
+          "lower_limit": -2000.0
+        }
+      ]
+    }
+  ]
+}
+```
+
 
 #### RM -> CEM: InstructionStatusUpdate
+The RM confirms the above message with an InstructionStatusUpdate message:
+
+```json
+{
+  "message_type": "InstructionStatusUpdate",
+  "message_id": "xxx",
+  "instruction_id": "envelope1",
+  "status_type": "SUCCEEDED",
+  "timestamp": "2024-08-24T14:45:00Z"
+}
+```
+
+This message confirms the instruction with id `envelope1` (see above) with a certain status. In this case the instruction is `SUCCEEDED`, indicating that the instruction is accepted and successfully processed.
+
+The following options for `status_type` are possible:
+
+- NEW: Instruction was newly created 
+- ACCEPTED: Instruction has been accepted 
+- REJECTED: Instruction was rejected 
+- REVOKED: Instruction was revoked 
+- STARTED: Instruction was executed 
+- SUCCEEDED: Instruction finished successfully 
+- ABORTED: Instruction was aborted.
+
+These messages give the CEM information on the instructions it sends.
 
 ### RM -> CEM: SessionRequest
-TODO
+With the SessionRequest message the RM can indicate a graceful disconnect or a request to reconnect. After a reconnect, the session should be setup from scratch.
+
 ```json
 {
   "message_type": "SessionRequest",

@@ -15,10 +15,14 @@ A Control Type is a way a RM can express its energy flexibility in S2. For more 
 # CommodityQuantity
 The CommodityQuantity is a data structure that combines the Commodity with a quantity and unit that is used to express power for that quantity. Additionally, for electricity it is also used to indicate phase information. A number combined with a CommodityQuantity tells you how much power a device consumes or produces.
 
+For details see the reference of the [CommodityQuantity enum type](https://github.com/flexiblepower/s2-ws-json/wiki/Common_messages#commodityquantity).
+
 # Costs (running costs and transition costs)
 When S2 talks about costs, this is never the costs of energy. Instead costs could indicate to the CEM if there are some cost associated with running in a certain mode or activating some flexibility. The logic of the CEM could take these costs into consideration. Examples could be exceptional wear and tear to the device or a contractual fee for activating flexibility.
 
 The cost of energy as defined by the Commodities is not communicated from the RM to the CEM, since the CEM is component that, if relevant, should be aware of the cost of energy; not the RM.
+
+Specifying costs is optional for a RM. But when it does, it needs to provide a currency in the [ResourceManagerDetails](https://github.com/flexiblepower/s2-ws-json/wiki/Common_messages#resourcemanagerdetails) message.
 
 # Device
 TODO
@@ -37,6 +41,13 @@ TODO
 
 # Power Profile
 TODO
+
+# Power
+Whenever S2 tasks about power, it is referring to the power the Resource (or Device) exchanges with the power grid. S2 is not concerned with device internal power values, such as the power consumption of a single component of the device such as a compressor, or the DC power of a PV system (since typically AC power is exchanged with the power grid).
+
+Within S2, the rule is that when energy is being consumed by the Resource, a positive value is used. When energy is produced, a negative value is used.
+
+# Resource
 
 # RM (Resource Manager)
 The RM is a logical component that uses S2 to communicate with a CEM. The RM represents a energy flexible device (or group of devices working together) towards the CEM. It communicates the energy flexibility to the CEM and receives instructions on how to activate it. For more information see [RM in the Architecture page](https://github.com/flexiblepower/s2-ws-json/wiki/Architecture#resource-manager-rm).
