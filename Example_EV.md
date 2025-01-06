@@ -4,13 +4,13 @@ This page serves as a guide for implementing a S2 RM for an electric vehicle (ch
 
 ## How is an EV (charger) flexible?
 
-From an energy flexibility point of view, an electric vehicle is a battery on wheels with a charging need (which depends on the mileage). Compared a typical home battery, an EV battery actually is a *big* battery on wheels (is 2-10 times larger than a home battery). Obviously, the energy flexibility is only availble if the EV is connected to a charger. We call the period that EV is connected to the charger a charging session. Within that period, the EV needs to charge to fullfil the end users charging need but the exact time and power at which charging is done is most of the times not relevant for the user. Hence, the charging session provides flexibility. In addition, an EV and the charger might be capable of discharging, which is referred to as Vehicle to Grid (V2G), that provides even more energy flexibility.
+From an energy flexibility point of view, an electric vehicle is a battery on wheels with a charging need (which depends on the mileage). Compared a typical home battery, an EV battery actually is a *big* battery on wheels (is 2-10 times larger than a home battery). Obviously, the energy flexibility is only available if the EV is connected to a charger. We call the period that EV is connected to the charger a charging session. Within that period, the EV needs to charge to fulfill the end users charging need but the exact time and power at which charging is done is most of the times not relevant for the user. Hence, the charging session provides flexibility. In addition, an EV and the charger might be capable of discharging, which is referred to as Vehicle to Grid (V2G), that provides even more energy flexibility.
 
-The power at which the battery is charged can typically be set at any value between a minimum and maximum charging power, although some charger-EV combinations only offer binairy (i.e. on/off) charging control.
+The power at which the battery is charged can typically be set at any value between a minimum and maximum charging power, although some charger-EV combinations only offer binary (i.e. on/off) charging control.
 
 ## Resource Manager for the EV or the charge point?
 
-The battery management system in the EV consists of hardware and software that ultimately controls the charging power. However, the charging point has a certain charging capacity that limits the charging power of EV. Every charger has a static maximum capacity (determined by the hardware) but could have a dynamic limit which could be set through an energy management system. The charge point, which is called electric vehicle supply equipement (EVSE) in charging vocabulary, communicates the maximum charging power to the EV.
+The battery management system in the EV consists of hardware and software that ultimately controls the charging power. However, the charging point has a certain charging capacity that limits the charging power of EV. Every charger has a static maximum capacity (determined by the hardware) but could have a dynamic limit which could be set through an energy management system. The charge point, which is called electric vehicle supply equipment (EVSE) in charging vocabulary, communicates the maximum charging power to the EV.
 In principle, the RM can be implemented either on EV level or on the charge point level. However, the availability of the required data for the RM depends on the interfaces between EV and charge point (so both the EV and the charge point need to support right interfaces). For example, some EVs do not share State-of-Charge (SoC) information with the charge point and, on the other hand, the EV typically doesn't know where it is connected in the grid. Depending on the energy flexibility use case and as long as the RM has the required data, it can be implemented both on EV or on charge point level. However, in a specific situation, there should only be one RM for the charger-EV combination.
 
 ## Choosing the right Control Type
@@ -25,7 +25,7 @@ S2 is a language for conveying energy flexibility to the CEM without making any 
 
 In addition, the RM should have the capability to set the (dis)charging power at any value between the minimum and maximum power in the ideal situation.
 
-If that information is available, then the RM should use the Fill Rate Based Control (FRBC) type. That Control Type offers the best description of the energy flexility of the RM to the CEM and allows the CEM to optimize and control the flexibility most precisely.
+If that information is available, then the RM should use the Fill Rate Based Control (FRBC) type. That Control Type offers the best description of the energy flexibility of the RM to the CEM and allows the CEM to optimize and control the flexibility most precisely.
 
 However, when some of the data is lacking it might be needed for the RM to fall back to a less advanced way of describing the flexibility of the EV. The first alternative control type is Power Envelope Based Control (PEBC). With PEBC, the CEM cannot control the EV charging, but it can request it to limit its energy consumption for certain moments. The RM defines how the CEM is allowed to limit the consumption. It is preferred (but not mandatory) that the RM provides a forecast of the energy consumption.
 
@@ -41,7 +41,7 @@ Yes | Yes | - | Yes | FRBC | PEBC*, PPBC |
 Yes | -  | Yes | Yes | FRBC | PEBC*, PPBC |
 No | No | No | No | PEBC | - |
 
-\* with energy contraint
+\* with energy constraint
 
 ## Example: EV using FRBC
 
@@ -187,9 +187,9 @@ The CEM informs the RM that it wants to use FRBC ControlType (the RM defined in 
 ### RM -> CEM: FRBC.SystemDescription
 In the S2 standard, the RM describes an abstract device that can be mapped to the physical device. The abstract device should be accurate enough for the CEM to create realistic plans and instructions. The FRBC.SystemDescription message defines this abstract device. This description usually is pretty static, but can be updated by the RM if the parameters change. Since the FRBC.SystemDecription is relatively large message, we'll break it down in parts.
 
-First, we take a look at how the _storage_ is described. The level to which a storage is filled is described by a number called the _fill level_. How energy is exactly stored and what the exact unit of the fill level is, is not that relevant to the CEM; it only cares about energy exchanged with the grid. In our case the storage is the battery in our EV and we use the SoC as the fill level. We have different options to define the fill level range, depening on the availability of data. If the battery capacity is available, we can (and should) define the fill level range over the allowed SoC range. Taking into account that the EV battery management systems already uses limits that are such that the battery capacity hardly degrades, the range can be defined from 0 to 100. If the battery capacity is not available (and the desired SoC at the end of the charging session is available) the fill_level_range is associated to the amount of energy to charge in the session and range then also from 0 to 100.
+First, we take a look at how the _storage_ is described. The level to which a storage is filled is described by a number called the _fill level_. How energy is exactly stored and what the exact unit of the fill level is, is not that relevant to the CEM; it only cares about energy exchanged with the grid. In our case the storage is the battery in our EV and we use the SoC as the fill level. We have different options to define the fill level range, depending on the availability of data. If the battery capacity is available, we can (and should) define the fill level range over the allowed SoC range. Taking into account that the EV battery management systems already uses limits that are such that the battery capacity hardly degrades, the range can be defined from 0 to 100. If the battery capacity is not available (and the desired SoC at the end of the charging session is available) the `fill_level_range` is associated to the amount of energy to charge in the session and range then also from 0 to 100.
 
-For debugging purposes (so for humans, not for algorithms) a label is provided for the storage and the fill level. Also, it is indicated which information the storage provides. If available, the desired SoC at the end of the charging session can be expressed in the fill level target, which we do in this example. Furthermore, we do not model the battery self-discharge losses because they are neglectible (particurarly during a charging session) so we set the provides leakage behavior is set to false. Finally, this RM provides a forecast neither.
+For debugging purposes (so for humans, not for algorithms) a label is provided for the storage and the fill level. Also, it is indicated which information the storage provides. If available, the desired SoC at the end of the charging session can be expressed in the fill level target, which we do in this example. Furthermore, we do not model the battery self-discharge losses because they are neglectable (particularly during a charging session) so we set the provides leakage behavior is set to false. Finally, this RM provides a forecast neither.
 
 ```json
   {
@@ -205,13 +205,13 @@ For debugging purposes (so for humans, not for algorithms) a label is provided f
   }
 ```
 
-Secondly, we define the characteristics of charing the EV. In FRBC this is referred to as an actuator. An actuator is something that the CEM can control, affects the fill level of the storage and exchanges power with the power grid (in our case, consuming electricity).
+Secondly, we define the characteristics of charging the EV. In FRBC this is referred to as an actuator. An actuator is something that the CEM can control, affects the fill level of the storage and exchanges power with the power grid (in our case, consuming electricity).
 
-An actuator consist of operation modes, transistions and timers. Transitions occur when a CEM instructs the RM to switch from one operation mode to another. Timers can be optionnaly linked to transitions to indicate that a transition to another operation mode is temporarily blocked (until the timer finishes).
+An actuator consist of operation modes, transitions and timers. Transitions occur when a CEM instructs the RM to switch from one operation mode to another. Timers can be optionaly linked to transitions to indicate that a transition to another operation mode is temporarily blocked (until the timer finishes).
 
 Because a RM can change the charging power of an EV very fast, there is in practice no need to define timers actuators for FRBC battery charging.
 
-Our actuator has two operation modes. One to turn off the EV charging and one to charge the EV between 1.4 kW and 11 kW. The trick to put the right `fill_rate` values in the message. Those values describe how much the the fill level increase at the corresponding power in the power ranges. The `power_ranges.start_of_range` corresponds to the `fill_rate.start_of_range` and simirarly for the `end_of_range` values. To calculate those values, we also need the battery capacity (or alternatively, the amount of energy to charge in the session). Let's say we have an EV with a capacity of 60 kWh. So charging the EV at the lowest possible power would take 60 / 1.4 * 3600 = 154.286 seconds. So the corresponing `fill_rate` (recall that's the fill level increase per second) for charging at minimum power is 100/154,285 = 0.00065. Likewise for the max charing power: 0.0051.
+Our actuator has two operation modes. One to turn off the EV charging and one to charge the EV between 1.4 kW and 11 kW. The trick to put the right `fill_rate` values in the message. Those values describe how much the fill level increase at the corresponding power in the power ranges. The `power_ranges.start_of_range` corresponds to the `fill_rate.start_of_range` and similarly for the `end_of_range` values. To calculate those values, we also need the battery capacity (or alternatively, the amount of energy to charge in the session). Let's say we have an EV with a capacity of 60 kWh. So charging the EV at the lowest possible power would take 60 / 1.4 * 3600 = 154.286 seconds. So the corresponding `fill_rate` (recall that's the fill level increase per second) for charging at minimum power is 100/154,285 = 0.00065. Likewise for the max charging power: 0.0051.
 
 ```json
 {
@@ -396,7 +396,7 @@ And finally, putting everything together in one message:
 ```
 
 ### RM -> CEM: PowerMeasurement
-To inform the CEM about in real-time the actual power consumption of the device, the RM can send power meausrement.
+To inform the CEM about the actual power consumption of the device in real-time, the RM can send power measurement.
 
 Below is given an example of a power measurement message:
 ```json
@@ -406,7 +406,7 @@ Below is given an example of a power measurement message:
   "measurement_timestamp": "2019-08-24T14:15:22Z",
   "values": [
     {
-      "commodity_quantity": "ELECTRIC.POWER.L1",
+      "commodity_quantity": "ELECTRIC.POWER.3_PHASE_SYMMETRIC",
       "value": 10963
     }
   ]
@@ -414,7 +414,7 @@ Below is given an example of a power measurement message:
 ```
 
 ### RM -> CEM: FRBC.ActuatorStatus
-In S2, the RM is in charge of the control of a device. It receives instructions form the CEM how to opperate and it is supposed to follow that as closely as possible. However, if user constraints of device constraints would be violated, the RM can decide by itself to deviate from the instructions as received from the CEM. It is also possible that the CEM did not send any instructions at all. Therefore, the RM must send updates about the status of the actuators to the CEM. The message below is example of such an update. It is up to the RM to decide when this actually send (and if sends it periodically or only on state changes).
+In S2, the RM is in charge of the control of a device. It receives instructions form the CEM how to operate and it is supposed to follow that as closely as possible. However, if user constraints of device constraints would be violated, the RM can decide by itself to deviate from the instructions as received from the CEM. It is also possible that the CEM did not send any instructions at all. Therefore, the RM must send updates about the status of the actuators to the CEM. The message below is example of such an update. It is up to the RM to decide when this actually send but the principle is that it must send an update if the state changes significantly.
 ```json
 {
   "message_type": "FRBC.ActuatorStatus",
@@ -428,7 +428,7 @@ In S2, the RM is in charge of the control of a device. It receives instructions 
 ```
 
 ### RM -> CEM: FRBC.StorageStatus
-Simiraly as for the FRBC.ActuatorStatus, the FRBC RM must also send updates for fill level of the storage. The message below is example of such an update:
+Similarly as for the FRBC.ActuatorStatus, the FRBC RM must also send updates for fill level of the storage. Again, the principle is that the RM must send an update when the state changes significantly. The message below is example of such an update:
 ```json
 {
   "message_type": "FRBC.StorageStatus",
@@ -454,7 +454,7 @@ After the CEM has determined how to use the energy flexibility provided by the R
 ```
 
 ### RM -> CEM: InstructionStatusUpdate
-After the RM has received an instruction, it handles it internally. To infrom the CEM about the result of handling the instruction, the RM can send updates on the status of the instruction. The message below is an example of such a message.
+After the RM has received an instruction, it handles it internally. To inform the CEM about the result of handling the instruction, the RM can send updates on the status of the instruction. The message below is an example of such a message.
 ```json
 {
   "message_type": "InstructionStatusUpdate",
@@ -471,7 +471,7 @@ When the RM or CEM wants close the current connection and possibly initiate a ne
 {
   "message_type": "SessionRequest",
   "message_id": "xxx",
-  "request": "TERMINATE",
+  "request": "RECONNECT",
   "diagnostic_label": "string"
 }
 ```
