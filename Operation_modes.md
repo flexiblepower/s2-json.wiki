@@ -93,11 +93,15 @@ When taking a closer look at the data model for Operation Modes, you might notic
 | start power_range | 0 Watts | 1000 Watts |
 | end power_range | 0 Watts | 2500 Watts |
 
-But the CEM probably doesn't want to have any value within the range... it wants to specific exactly which value. This is where the Operation Mode Factor comes into play. When requesting the RM to go to a certain Operation Mode, the CEM also needs to indicate which value within the range it wants. But instead of directly communicating a power value in Watts, the CEM communicates the factor. The factor is a (floating point) value between 0 and 1 indicating exactly where in the range it wants the value to be. When picking the factor 0 the power value is the start of the range, when picking the value 1 the power value is the end of the range. Values in between need to be linearly interpolated.
+But the CEM probably doesn't want to have any value within the range... it wants to specify exactly which value. This is where the Operation Mode factor comes into play. When requesting the RM to go to a certain Operation Mode, the CEM also needs to indicate which value within the range it wants. But instead of directly communicating a power value in Watts, the CEM communicates the factor. The factor is a (floating point) value between 0 and 1 indicating exactly where in the range it wants the value to be. When picking the factor 0 the power value is the start of the range, when picking the value 1 the power value is the end of the range. Values in between need to be linearly interpolated.
 
-You could use the following formula to calculate the power value:
+You could use the following formula to calculate the power value given the factor and the power range:
 
 ```power = (end power_range - start power_range) * factor + start power_range```
+
+Alternatively, you could use the following formula to calculate the factor given the power value and the power range:
+
+```factor = (power - start power_range) / (end power_range - start power_range)```
 
 For example, when the factor is 0.5, the specified power value is (2500 - 1000) * 0.5 + 1000 = 1750 Watts.
 
@@ -115,7 +119,7 @@ For example, when the factor is 0.5, the specified power value is (2500 - 1000) 
 | 0.9 | 0 Watts | 2350 Watts |
 | 1.0 | 0 Watts | 2500 Watts |
 
-As you can see, when the start and end of the power_range are identical, the specified power value is always the same, regardless the factor. This means that when an Operation Mode has the same value for the start and end of the range, it doesn't matter which factor the CEM provides in its request.
+As you can see, when the start and end of the power_range are identical, the specified power value is always the same, regardless of the factor. This means that when an Operation Mode has the same value for the start and end of the range, it doesn't matter which factor the CEM provides in its request.
 
 As we've discussed, the CEM can send a request to the RM to go to a certain Operation Mode. The CEM must also always specify the factor it wants that Operation Mode to be in. A CEM is also always allowed to request the RM to go the same Operation Mode as the currently active on, but with a different factor. It is not necessary for the RM to define a Transition from that Operation Mode to itself to do so (which is usually the case for state machines). 
 
