@@ -1,3 +1,6 @@
+> [!IMPORTANT]  
+> The documentation for the S2 protocol now lives at [docs.s2standard.org](https://docs.s2standard.org/). This Github wiki will be turned into links to that website.
+
 # S2 Introduction
 
 ## What is S2?
